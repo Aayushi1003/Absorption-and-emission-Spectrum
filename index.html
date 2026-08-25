@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Light — Absorption, Emission &amp; the Aurora | IB DP Chemistry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Azeret+Mono:wght@300;400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400;1,6..96,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0B1026;
+  --night-2:#141B3D;
+  --night-3:#1C2550;
+  --ice:#E8EEF7;
+  --haze:#8A98BE;
+  --rule:rgba(138,152,190,.22);
+  --rule-strong:rgba(138,152,190,.42);
+  --green:#66FF9E;   /* 557.7 nm  O(1S) -> O(1D) */
+  --red:#FF5E6C;     /* 630.0 nm  O(1D) -> O(3P) */
+  --violet:#7B6CFF;  /* 427.8 nm  N2+                */
+  --amber:#FFC46B;
+  --disp:"Bodoni Moda",Didot,"Bodoni MT","Times New Roman",Georgia,serif;
+  --ui:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --body:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Azeret Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --pad:clamp(16px,4vw,40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(1200px 700px at 12% -8%, #1A2358 0%, rgba(26,35,88,0) 60%),
+    radial-gradient(900px 600px at 92% 4%, #10305B 0%, rgba(16,48,91,0) 62%),
+    var(--night);
+  background-attachment:fixed;
+  color:var(--ice);font-family:var(--body);font-size:16.5px;line-height:1.66;font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- masthead ---------- */
+.masthead{padding:clamp(28px,6vw,60px) 0 0}
+.eyebrow{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--haze);margin:0 0 20px}
+h1{font-family:var(--disp);font-weight:400;font-size:clamp(46px,10vw,104px);line-height:.9;letter-spacing:-.022em;margin:0 0 22px;text-wrap:balance}
+h1 em{font-style:italic;font-weight:500;display:block;color:var(--green);letter-spacing:-.01em;padding-left:.06em}
+.standfirst{max-width:58ch;color:var(--haze);font-size:clamp(15px,2.2vw,18.5px);line-height:1.62;margin:0 0 30px}
+.standfirst strong{color:var(--ice);font-weight:500}
+
+/* ---------- signature: the spectral rail ---------- */
+.rail-block{position:sticky;top:0;z-index:60;background:linear-gradient(to bottom,rgba(11,16,38,.97),rgba(11,16,38,.92));backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);padding-top:10px}
+.rail-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--haze);margin-bottom:20px}
+.rail-head b{color:var(--ice);font-family:var(--disp);font-style:italic;font-weight:400;letter-spacing:0;text-transform:none;font-size:14.5px}
+.rail{position:relative;height:44px;border-radius:3px;overflow:visible;border:1px solid var(--rule-strong)}
+.rail-grad{position:absolute;inset:0;border-radius:2px}
+.mark{position:absolute;top:-9px;bottom:-9px;width:2px;transform:translateX(-1px);pointer-events:none;transition:opacity .35s ease,left .35s cubic-bezier(.2,.8,.2,1)}
+.mark::after{content:attr(data-label);position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;white-space:nowrap;color:inherit}
+.rail-axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--haze);padding:12px 0 8px}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;background:none;border:0;border-bottom:2px solid transparent;color:var(--haze);font-family:var(--ui);font-weight:700;font-size:14.5px;letter-spacing:-.008em;padding:12px 14px 13px;cursor:pointer;text-align:left;white-space:nowrap;transition:color .2s,border-color .2s,background .2s}
+.tab span{display:block;font-family:var(--mono);font-weight:400;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(138,152,190,.6);margin-bottom:3px}
+.tab:hover{color:var(--ice);background:rgba(255,255,255,.03)}
+.tab[aria-selected="true"]{color:var(--ice);border-bottom-color:var(--green)}
+.tab[aria-selected="true"] span{color:var(--green)}
+.tab:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+
+/* ---------- panels ---------- */
+.panel{padding:clamp(30px,6vw,58px) 0 100px;animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+.panel[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{font-family:var(--disp);font-weight:400;font-size:clamp(31px,5.4vw,52px);line-height:1.02;letter-spacing:-.018em;margin:0 0 14px;max-width:20ch;text-wrap:balance}
+h3{font-family:var(--ui);font-weight:700;font-size:clamp(17px,2.4vw,21px);letter-spacing:-.014em;margin:48px 0 12px;text-wrap:balance}
+h4{font-family:var(--ui);font-weight:700;font-size:15.5px;letter-spacing:-.008em;margin:24px 0 8px}
+p{max-width:68ch;margin:0 0 15px}
+.lede{font-size:clamp(16px,2.3vw,19px);line-height:1.6;color:var(--haze);max-width:60ch;margin-bottom:32px}
+.lede strong{color:var(--ice);font-weight:500}
+strong{font-weight:600}
+a{color:var(--green)}
+ul,ol{max-width:66ch;padding-left:20px;margin:0 0 16px}
+li{margin-bottom:7px}
+hr{border:0;border-top:1px solid var(--rule);margin:46px 0}
+
+/* ---------- components ---------- */
+.card{background:linear-gradient(180deg,rgba(28,37,80,.62),rgba(20,27,61,.5));border:1px solid var(--rule);border-radius:10px;padding:clamp(16px,3vw,26px);margin:18px 0}
+.card > :last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin:18px 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:18px 0}
+.tag{display:inline-block;font-family:var(--mono);font-weight:400;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--haze);border:1px solid var(--rule-strong);border-radius:20px;padding:3px 11px;margin:0 6px 8px 0}
+.eq{font-family:var(--mono);font-size:clamp(14px,2.3vw,17px);background:rgba(11,16,38,.72);border-left:2px solid var(--green);border-radius:0 6px 6px 0;padding:13px 16px;margin:14px 0;overflow-x:auto;white-space:nowrap}
+.eq b{color:var(--green);font-weight:500}
+.note{font-size:14px;color:var(--haze);border-left:2px solid var(--rule-strong);padding-left:14px;margin:16px 0;max-width:62ch}
+.key{border-left-color:var(--amber)}
+.key .eq{border-left-color:var(--amber)}
+sub,sup{font-size:.72em;line-height:0}
+.mono{font-family:var(--mono)}
+.g{color:var(--green)}.r{color:var(--red)}.v{color:var(--violet)}.a{color:var(--amber)}
+
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:16px 0;display:block;overflow-x:auto;white-space:nowrap}
+th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule)}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--haze);font-weight:400;border-bottom-color:var(--rule-strong)}
+td.num{font-family:var(--mono)}
+
+/* interactive spectra strips */
+.strip{position:relative;height:78px;border-radius:6px;border:1px solid var(--rule-strong);overflow:hidden;margin:12px 0 4px}
+.strip .line{position:absolute;top:0;bottom:0;width:3px;transform:translateX(-1.5px);cursor:pointer;transition:width .15s,box-shadow .15s}
+.strip .line:hover,.strip .line.on{width:6px;box-shadow:0 0 14px 3px currentColor}
+.strip-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--haze);margin-bottom:18px}
+.readout{font-family:var(--mono);font-size:13px;background:rgba(11,16,38,.72);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;min-height:74px;color:var(--haze)}
+.readout b{color:var(--ice);font-weight:500}
+.eq{font-variant-numeric:tabular-nums}
+td.num,.mono{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+.btn{font-family:var(--ui);font-weight:600;font-size:13.5px;letter-spacing:-.005em;background:rgba(255,255,255,.05);color:var(--ice);border:1px solid var(--rule-strong);border-radius:6px;padding:8px 15px;cursor:pointer;transition:.18s}
+.btn:hover{background:rgba(102,255,158,.12);border-color:var(--green)}
+.btn[aria-pressed="true"]{background:var(--green);color:var(--night);border-color:var(--green)}
+.btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+
+input[type=number],input[type=text],select{font-family:var(--mono);font-size:14.5px;background:rgba(11,16,38,.8);border:1px solid var(--rule-strong);border-radius:6px;color:var(--ice);padding:9px 11px;width:100%}
+input:focus,select:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.lbl,label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--haze);margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--green)}
+
+svg{max-width:100%;height:auto;display:block}
+.svgwrap{background:rgba(11,16,38,.5);border:1px solid var(--rule);border-radius:10px;padding:10px;margin:18px 0}
+
+details{border:1px solid var(--rule);border-radius:8px;padding:12px 16px;margin:10px 0;background:rgba(20,27,61,.4)}
+details[open]{border-color:var(--rule-strong)}
+summary{cursor:pointer;font-family:var(--ui);font-weight:600;font-size:15.5px;letter-spacing:-.008em;line-height:1.45}
+summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+details p:first-of-type{margin-top:12px}
+
+.bands{display:flex;flex-direction:column;gap:2px;margin:8px 0}
+.band{display:grid;grid-template-columns:74px 1fr;align-items:center;gap:12px;border:1px solid transparent;border-radius:6px;padding:9px 10px;cursor:pointer;background:rgba(255,255,255,.02);text-align:left;color:inherit;font:inherit;transition:.18s;width:100%}
+.band:hover,.band.on{background:rgba(255,255,255,.07);border-color:currentColor}
+.band .alt{font-family:var(--mono);font-size:11px;color:var(--haze)}
+.band .nm{font-family:var(--ui);font-weight:700;font-size:14.5px;letter-spacing:-.008em}
+.band .sp{font-size:12.5px;color:var(--haze)}
+.band:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+.q{border-top:1px solid var(--rule);padding:16px 0}
+.q p:first-child{font-weight:500}
+
+footer{border-top:1px solid var(--rule);padding:26px 0 60px;font-family:var(--mono);font-size:11.5px;color:var(--haze);letter-spacing:.04em}
+
+@media (max-width:640px){
+  table{font-size:13px}
+  .band{grid-template-columns:62px 1fr}
+  .eq{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap masthead">
+  <p class="eyebrow">IB Diploma Chemistry · Structure 1.3 · Electron configurations</p>
+  <h1>Reading light<em>from the aurora down</em></h1>
+  <p class="standfirst">Every atom emits and absorbs light at a fixed set of wavelengths, and nothing else. That single rule explains a hydrogen discharge tube, a sodium street lamp, the dark lines in sunlight — and a curtain of green light 110 km above the Arctic. <strong>Work through the five stages in order; each one is built from the one before it.</strong></p>
+</div>
+
+<!-- ============ SIGNATURE: THE SPECTRAL RAIL ============ -->
+<div class="rail-block">
+  <div class="wrap">
+    <div class="rail-head">
+      <span>The visible rail · 380–700 nm</span>
+      <b id="railCaption">Every line in this resource lands at its true wavelength here</b>
+    </div>
+    <div class="rail" id="rail">
+      <div class="rail-grad" id="railGrad"></div>
+    </div>
+    <div class="rail-axis"><span>380 nm · violet</span><span>500</span><span>560</span><span>620</span><span>700 nm · red</span></div>
+
+    <nav class="tabs" role="tablist" aria-label="Learning path">
+      <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true"><span>Stage 01</span>Quantised</button>
+      <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false"><span>Stage 02</span>Two spectra</button>
+      <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false"><span>Stage 03</span>Excitation</button>
+      <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false"><span>Stage 04</span>The aurora</button>
+      <button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="false"><span>Stage 05</span>Calculate</button>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- ================= STAGE 1 ================= -->
+<section class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+  <h2>An atom cannot absorb or emit just any amount of energy</h2>
+  <p class="lede">Heat a solid and it glows across <strong>every</strong> wavelength. Heat a gas of separate atoms and it glows at a handful of exact wavelengths, always the same ones. That difference is the whole of this topic.</p>
+
+  <h3>Light delivers energy in packets</h3>
+  <p>Light travels as a wave but arrives as particles — <strong>photons</strong>. One photon carries one fixed quantity of energy, set only by its frequency.</p>
+  <div class="eq"><b>E</b> = h<b>f</b> &nbsp;&nbsp;and&nbsp;&nbsp; <b>c</b> = <b>f</b>λ &nbsp;&nbsp;so&nbsp;&nbsp; <b>E</b> = hc / λ</div>
+  <p>Because λ is on the bottom, <strong>short wavelength means high energy</strong>. A violet photon (400 nm) carries about 1.6× the energy of a red one (650 nm). Ultraviolet burns skin; infrared only warms it.</p>
+
+  <div class="svgwrap" id="emSpectrum"></div>
+
+  <h3>Electrons in an atom occupy fixed energy levels</h3>
+  <p>An electron bound to a nucleus can only hold certain energies, labelled by the principal quantum number <span class="mono">n</span> = 1, 2, 3… For hydrogen:</p>
+  <div class="eq"><b>E<sub>n</sub></b> = &minus; 2.18 × 10<sup>&minus;18</sup> / n<sup>2</sup> &nbsp; J &nbsp;&nbsp;=&nbsp;&nbsp; &minus; 13.6 / n<sup>2</sup> &nbsp; eV</div>
+  <ul>
+    <li>Energies are <strong>negative</strong> because the electron is trapped. Zero energy means free of the atom.</li>
+    <li>Levels get <strong>closer together as n increases</strong> — they converge on zero. This is the single most examined feature of the diagram.</li>
+    <li>At <span class="mono">n = ∞</span> the electron has escaped: the atom is ionised.</li>
+  </ul>
+
+  <h3>Build a transition</h3>
+  <p>Click a starting level, then a finishing level. Going up needs a photon of exactly the right energy; coming down releases one.</p>
+  <div class="grid2">
+    <div class="svgwrap" style="margin:0"><div id="ladder"></div></div>
+    <div>
+      <div class="readout" id="ladderOut">Select a lower level, then an upper level.</div>
+      <div class="btnrow">
+        <button class="btn" data-preset="3,2">n 3 → 2</button>
+        <button class="btn" data-preset="4,2">n 4 → 2</button>
+        <button class="btn" data-preset="2,1">n 2 → 1</button>
+        <button class="btn" data-preset="1,99">n 1 → ∞</button>
+      </div>
+      <p class="note">The photon energy is the <em>gap</em>, never the level itself:<br><span class="mono">ΔE = E<sub>upper</sub> &minus; E<sub>lower</sub></span></p>
+    </div>
+  </div>
+
+  <h3>Why lines, and not a smear</h3>
+  <div class="grid3">
+    <div class="card"><h4>Fixed levels</h4><p style="font-size:14.5px;margin:0;color:var(--haze)">Only certain energies are allowed for the electron.</p></div>
+    <div class="card"><h4>Fixed gaps</h4><p style="font-size:14.5px;margin:0;color:var(--haze)">So only certain values of ΔE can exist between them.</p></div>
+    <div class="card"><h4>Fixed wavelengths</h4><p style="font-size:14.5px;margin:0;color:var(--haze)">Each ΔE gives one λ. A discrete set of levels can only produce a discrete set of lines.</p></div>
+  </div>
+  <p class="note key"><strong>Exam phrasing to keep:</strong> "The line spectrum is evidence that electrons occupy discrete energy levels, because only certain energy differences — and therefore only certain wavelengths — are possible."</p>
+</section>
+
+<!-- ================= STAGE 2 ================= -->
+<section class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+  <h2>Two spectra, one atom, the same wavelengths</h2>
+  <p class="lede">Absorption and emission are the same energy gaps read in opposite directions. A gas that <strong>absorbs</strong> 656 nm is a gas that <strong>emits</strong> 656 nm.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">Absorption</span>
+      <h4 style="margin-top:0">Dark lines on a bright background</h4>
+      <p style="font-size:14.5px">White light passes <em>through</em> a cool gas. Photons whose energy exactly matches a gap are absorbed and the electron is promoted. Those wavelengths go missing from the light that comes out.</p>
+      <p style="font-size:14.5px;color:var(--haze);margin-bottom:0">Seen in: sunlight (Fraunhofer lines from the Sun's cooler outer layers), UV–vis spectrophotometry, the colours of transition metal complexes.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Emission</span>
+      <h4 style="margin-top:0">Bright lines on a dark background</h4>
+      <p style="font-size:14.5px">The gas is excited first — by heat, electricity or collision — then electrons fall back down. Each drop releases a photon of exactly that gap.</p>
+      <p style="font-size:14.5px;color:var(--haze);margin-bottom:0">Seen in: flame tests, neon and sodium lamps, hydrogen discharge tubes, the aurora.</p>
+    </div>
+  </div>
+
+  <h3>Watch a spectrum form</h3>
+  <p>The same apparatus, arranged two ways. Light is separated by wavelength in the prism, and where it lands on the screen depends only on its wavelength — shorter wavelengths bend more. Watch what actually reaches the screen.</p>
+  <div class="btnrow">
+    <button class="btn" id="fmEm" aria-pressed="true">Emission arrangement</button>
+    <button class="btn" id="fmAb" aria-pressed="false">Absorption arrangement</button>
+    <button class="btn" id="fmPlay">Pause</button>
+    <button class="btn" id="fmReplay">Replay</button>
+  </div>
+  <div class="svgwrap" id="formFig"></div>
+  <div class="readout" id="formOut"></div>
+
+  <h3>The hydrogen spectrum — hover any line</h3>
+  <div class="btnrow">
+    <button class="btn" id="modeEm" aria-pressed="true">Emission</button>
+    <button class="btn" id="modeAb" aria-pressed="false">Absorption</button>
+  </div>
+  <div class="strip" id="hStrip"></div>
+  <div class="strip-labels"><span>380 nm</span><span>500 nm</span><span>600 nm</span><span>700 nm</span></div>
+  <div class="readout" id="hOut">Four Balmer lines fall in the visible range. Hover or tap one.</div>
+
+  <h3>Series: where the electron lands decides the region</h3>
+  <p>Every line in a hydrogen spectrum is named by its <strong>final</strong> level. The lower the landing level, the bigger the drop, the higher the photon energy.</p>
+  <table>
+    <thead><tr><th>Series</th><th>Falls to</th><th>Region</th><th>Longest λ</th><th>Convergence limit</th></tr></thead>
+    <tbody>
+      <tr><td>Lyman</td><td class="num">n = 1</td><td>Ultraviolet</td><td class="num">121.6 nm</td><td class="num">91.2 nm</td></tr>
+      <tr><td>Balmer</td><td class="num">n = 2</td><td>Visible</td><td class="num">656.3 nm</td><td class="num">364.6 nm</td></tr>
+      <tr><td>Paschen</td><td class="num">n = 3</td><td>Infrared</td><td class="num">1875 nm</td><td class="num">820.4 nm</td></tr>
+    </tbody>
+  </table>
+  <div class="svgwrap" id="seriesFig"></div>
+
+  <h3>Convergence — and how it gives you ionisation energy</h3>
+  <p>Move to shorter wavelength within a series and the lines crowd together until they merge into a continuum. They converge <strong>because the energy levels themselves converge</strong> as n increases, so successive drops differ by less and less.</p>
+  <div class="eq">Convergence limit of the <b>Lyman</b> series &nbsp;=&nbsp; the n = 1 → ∞ transition &nbsp;=&nbsp; <b>ionisation energy</b> of hydrogen</div>
+  <p class="note key"><strong>Two traps.</strong> ① Ionisation energy is measured from the <em>ground state</em>, so for hydrogen it is the Lyman limit, not the Balmer limit. ② Convergence happens at <em>high frequency / short wavelength</em>. Saying "the lines converge at low energy" loses the mark.</p>
+  <p>You will run this calculation in Stage 05.</p>
+
+  <h3>Reading a real spectrum</h3>
+  <ul>
+    <li><strong>Continuous</strong> — all wavelengths present. Hot solids, liquids, dense gases, a filament lamp.</li>
+    <li><strong>Line emission</strong> — a few bright wavelengths on black. Low-pressure excited gas of separate atoms.</li>
+    <li><strong>Line absorption</strong> — the same few wavelengths missing from a continuous background. Cool gas in front of a hot source.</li>
+    <li><strong>Band</strong> — clumps of many closely spaced lines. This is the fingerprint of <em>molecules</em>, not atoms: vibrational and rotational levels sit inside each electronic level. Nitrogen produces bands in the aurora; oxygen atoms produce clean lines.</li>
+  </ul>
+</section>
+
+<!-- ================= STAGE 3 ================= -->
+<section class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+  <h2>Excitation: getting the electron up there, and what happens next</h2>
+  <p class="lede">Emission needs two events — something must lift the electron, then the electron must fall <strong>before anything else takes the energy away</strong>. That second condition is what makes the aurora possible.</p>
+
+  <h3>Four ways to excite an atom</h3>
+  <div class="grid2">
+    <div class="card"><span class="tag">Route 1</span><h4 style="margin-top:0">Absorbing a photon</h4><p style="font-size:14.5px;margin:0">A photon of exactly ΔE is swallowed whole. Too little and nothing happens; too much and it is not absorbed either — no change is given. <span style="color:var(--haze)">UV–vis spectroscopy.</span></p></div>
+    <div class="card"><span class="tag">Route 2</span><h4 style="margin-top:0">Thermal energy</h4><p style="font-size:14.5px;margin:0">Violent collisions in a hot flame transfer kinetic energy to electrons. <span style="color:var(--haze)">Flame tests: Na 589 nm yellow, K lilac, Cu blue-green.</span></p></div>
+    <div class="card"><span class="tag">Route 3</span><h4 style="margin-top:0">Electrical discharge</h4><p style="font-size:14.5px;margin:0">A voltage across a low-pressure gas accelerates free electrons, which slam into atoms. <span style="color:var(--haze)">Hydrogen discharge tube, neon signage.</span></p></div>
+    <div class="card" style="border-color:var(--green)"><span class="tag" style="color:var(--green);border-color:var(--green)">Route 4 · the bridge</span><h4 style="margin-top:0">Impact by particles from outside</h4><p style="font-size:14.5px;margin:0">Fast charged particles arriving from space collide with atoms already sitting in the atmosphere. <span style="color:var(--green)">This is the aurora — Route 3 without the tube.</span></p></div>
+  </div>
+
+  <h3>Watch an electron get excited</h3>
+  <p>The atom on the left, the same event drawn as an energy level diagram on the right. Compare the three routes — the third one produces no light at all.</p>
+  <div class="btnrow">
+    <button class="btn" data-exc="photon" aria-pressed="true">Photon absorption</button>
+    <button class="btn" data-exc="impact" aria-pressed="false">Electron impact</button>
+    <button class="btn" data-exc="quench" aria-pressed="false">Collisional quenching</button>
+    <button class="btn" id="exPlay">Pause</button>
+  </div>
+  <div class="svgwrap" id="excFig"></div>
+  <div class="readout" id="excOut"></div>
+
+  <h3>Excitation is not ionisation</h3>
+  <table>
+    <thead><tr><th></th><th>Excitation</th><th>Ionisation</th></tr></thead>
+    <tbody>
+      <tr><td>What happens</td><td>Electron moves to a higher level</td><td>Electron leaves the atom entirely</td></tr>
+      <tr><td>Energy needed</td><td>Exactly ΔE</td><td>At least the ionisation energy</td></tr>
+      <tr><td>Product</td><td>Excited atom, X*</td><td>Ion plus a free electron, X⁺ + e⁻</td></tr>
+      <tr><td>In the aurora</td><td>O → O*, giving green and red</td><td>N<sub>2</sub> → N<sub>2</sub><sup>+</sup>*, giving blue-violet</td></tr>
+    </tbody>
+  </table>
+  <p>Auroral electrons carry roughly <span class="mono">1–10 keV</span>, which is hundreds of times more than any single visible photon. One fast electron can therefore excite and ionise many atoms as it slows down.</p>
+
+  <h3>Coming back down: lifetime decides everything</h3>
+  <p>An excited state does not last forever. Its <strong>lifetime</strong> (τ) is the average time before it emits.</p>
+  <ul>
+    <li><strong>Allowed transitions</strong> obey the quantum selection rules. τ ≈ 10<sup>&minus;8</sup> s. The atom emits almost instantly — this is ordinary light.</li>
+    <li><strong>Forbidden transitions</strong> break those rules. They are not impossible, just extremely improbable, so τ can be <strong>a second or even minutes</strong>. A state like this is called <strong>metastable</strong>.</li>
+    <li><strong>Cascade</strong> — an electron at n = 4 may fall 4→3, 3→2, 2→1, producing three photons of three different wavelengths from one excitation.</li>
+  </ul>
+
+  <h3>Quenching: the competition that decides if you see light at all</h3>
+  <p>While the excited atom waits, it may be hit by another particle. That collision drains the energy away as kinetic or vibrational energy of the partner. <strong>No photon is emitted.</strong> This is <strong>collisional quenching</strong>.</p>
+  <div class="eq">O(<sup>1</sup>D) + N<sub>2</sub> → O(<sup>3</sup>P) + N<sub>2</sub>* &nbsp;&nbsp;<span style="color:var(--haze)">— energy lost, no light</span></div>
+  <p>It is a race between two clocks:</p>
+  <div class="eq">radiative lifetime <b>τ<sub>rad</sub></b> &nbsp; versus &nbsp; mean time between collisions <b>τ<sub>coll</sub></b></div>
+  <ul>
+    <li>τ<sub>rad</sub> ≪ τ<sub>coll</sub> → the photon escapes. <span class="g">You see the line.</span></li>
+    <li>τ<sub>rad</sub> ≫ τ<sub>coll</sub> → quenched. <span class="r">The line is invisible.</span></li>
+  </ul>
+  <p>Collisions get rarer as pressure falls. So a metastable state that is completely quenched at ground level can shine freely in the near-vacuum 200 km up. <strong>Forbidden lines are a signature of extremely low pressure</strong> — you cannot easily reproduce the auroral green line in a school discharge tube, because the gas inside is far too dense.</p>
+
+  <h3>Run the race</h3>
+  <p>Drag the altitude. The model compares each state's radiative lifetime against the collision rate at that height.</p>
+  <div class="card">
+    <label for="altSlide">Altitude — <span class="mono" id="altVal">150 km</span></label>
+    <input type="range" id="altSlide" min="80" max="400" value="150" step="5">
+    <div class="grid2" style="margin-top:18px">
+      <div class="readout" id="qOutS" style="min-height:100px"></div>
+      <div class="readout" id="qOutD" style="min-height:100px"></div>
+    </div>
+    <p class="note" style="margin-bottom:0">Simplified single-partner model, for teaching the trend only. Real quenching involves N<sub>2</sub>, O<sub>2</sub> and O with different rate constants.</p>
+  </div>
+  <p class="note key">Hold on to this result — it is the entire explanation for why the aurora is <span class="g">green low down</span> and <span class="r">red high up</span>.</p>
+</section>
+
+<!-- ================= STAGE 4 ================= -->
+<section class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+  <h2>The aurora is an emission spectrum 300 km tall</h2>
+  <p class="lede">Same physics as the discharge tube on the lab bench: accelerate electrons, let them hit a low-pressure gas, watch the gas emit its own line spectrum. <strong>The atmosphere is the tube and the Sun supplies the voltage.</strong></p>
+
+  <h3>The chain, start to finish</h3>
+  <ol>
+    <li><strong>The Sun releases the solar wind</strong> — a stream of protons and electrons, faster and denser after a flare or coronal mass ejection.</li>
+    <li><strong>Earth's magnetic field deflects it</strong>, so most of it flows around the planet. Charged particles cannot cross field lines easily, but they can travel <em>along</em> them.</li>
+    <li><strong>Energy stored in the magnetotail is released</strong> and electrons are accelerated down the field lines, which converge into the polar regions. This is why the display sits in two rings — the auroral ovals — around the magnetic poles, not over the equator.</li>
+    <li><strong>The electrons collide with atoms and molecules</strong> at 90–400 km, exciting and ionising them. More energetic electrons penetrate deeper before they stop.</li>
+    <li><strong>The excited species emit</strong> — if they survive long enough to do so. Each colour is one specific transition in one specific species.</li>
+  </ol>
+  <p class="note">The aurora is <em>not</em> reflected sunlight, and <em>not</em> burning gas. It is atomic and molecular emission, and the light comes from the atmosphere itself.</p>
+
+  <h3>Watch the aurora form</h3>
+  <p>Left: the Sun, the solar wind and Earth's magnetic field, which funnels charged particles towards the poles. Right: a magnified slice of the polar atmosphere, where a single precipitating electron sets off the emissions on its way down.</p>
+  <div class="btnrow">
+    <button class="btn" id="auPlay">Pause</button>
+    <button class="btn" id="auReplay">Replay</button>
+  </div>
+  <div class="svgwrap" id="auroraFig"></div>
+  <div class="readout" id="auroraOut"></div>
+
+  <h3>Explore the column</h3>
+  <p>Select a layer. Notice which species is available there, how dense the gas is, and whether the excited state survives long enough to emit.</p>
+  <div class="grid2">
+    <div class="svgwrap" style="margin:0"><div id="altFig"></div></div>
+    <div>
+      <div class="bands" id="bandList"></div>
+      <div class="readout" id="bandOut" style="min-height:150px;margin-top:12px"></div>
+    </div>
+  </div>
+
+  <h3>The three signature emissions</h3>
+  <table>
+    <thead><tr><th>λ / nm</th><th>Colour</th><th>Species</th><th>Transition</th><th>τ<sub>rad</sub></th><th>Altitude</th></tr></thead>
+    <tbody>
+      <tr><td class="num g">557.7</td><td>Green</td><td>O atom</td><td><sup>1</sup>S → <sup>1</sup>D</td><td class="num">≈ 0.7 s</td><td class="num">100–150 km</td></tr>
+      <tr><td class="num r">630.0 / 636.4</td><td>Red</td><td>O atom</td><td><sup>1</sup>D → <sup>3</sup>P</td><td class="num">≈ 110 s</td><td class="num">200–400 km</td></tr>
+      <tr><td class="num v">427.8 / 391.4</td><td>Blue-violet</td><td>N<sub>2</sub><sup>+</sup> ion</td><td>B <sup>2</sup>Σ → X <sup>2</sup>Σ</td><td class="num">≈ 10<sup>&minus;8</sup> s</td><td class="num">below 100 km</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Oxygen's three lowest states — the whole colour story</h3>
+  <p>Atomic oxygen has two low-lying excited states above its ground state. Both routes down are <strong>forbidden transitions</strong>, which is exactly why they are so long-lived and so easily quenched.</p>
+  <div class="svgwrap" id="oFig"></div>
+
+  <div class="grid2">
+    <div class="card" style="border-color:rgba(102,255,158,.4)">
+      <h4 style="margin-top:0" class="g">Why green sits at 100–150 km</h4>
+      <p style="font-size:14.5px;margin:0">O(<sup>1</sup>S) lives about 0.7 s. Above roughly 100 km collisions are rare enough for it to survive that long, so it emits at 557.7 nm. Below ~95 km the gas is too dense and it is quenched. Green also dominates visually because 557.7 nm sits close to the peak sensitivity of the human eye.</p>
+    </div>
+    <div class="card" style="border-color:rgba(255,94,108,.4)">
+      <h4 style="margin-top:0" class="r">Why red only appears above 200 km</h4>
+      <p style="font-size:14.5px;margin:0">O(<sup>1</sup>D) lives about 110 s — over two minutes of waiting. Only in the extreme vacuum above ~200 km is the mean time between collisions long enough. Lower down every O(<sup>1</sup>D) atom is quenched by N<sub>2</sub> before it can emit, so no red appears there.</p>
+    </div>
+    <div class="card" style="border-color:rgba(123,108,255,.4)">
+      <h4 style="margin-top:0" class="v">Why blue-violet hugs the bottom edge</h4>
+      <p style="font-size:14.5px;margin:0">N<sub>2</sub><sup>+</sup> emission needs <em>ionisation</em> first, so it takes the most energetic electrons — the ones that penetrate deepest. N<sub>2</sub> is also far more abundant low down. Its lifetime is ~10<sup>&minus;8</sup> s, so it is never quenched; it is limited by where the electrons reach, not by pressure.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0" class="a">The pink lower fringe</h4>
+      <p style="font-size:14.5px;margin:0">During intense storms electrons reach below 90 km and excite neutral N<sub>2</sub>, which emits a red <em>band</em> system near 650–680 nm. Mixed with green above it, this produces the pink-magenta lower border of an active curtain.</p>
+    </div>
+  </div>
+
+  <h3>Why atomic oxygen at all?</h3>
+  <p>Below about 100 km the atmosphere is mostly N<sub>2</sub> and O<sub>2</sub> molecules. Higher up, solar UV photodissociates O<sub>2</sub>, and the gas is so thin that the atoms rarely meet to recombine. So <strong>atomic</strong> oxygen becomes the dominant species in the thermosphere — the region where the red aurora forms. The colour you see depends on which species is actually available at that height.</p>
+
+  <details>
+    <summary>Historical note: the line that had no owner</summary>
+    <p>The green 557.7 nm line resisted explanation for decades because it did not match any laboratory spectrum. Some proposed a new element to account for it. In 1925 McLennan and Shrum reproduced it by exciting oxygen heavily diluted in helium at very low pressure — showing it came from ordinary atomic oxygen, and only survived because collisions were rare enough. The mystery was never a missing element; it was missing pressure.</p>
+  </details>
+
+  <details>
+    <summary>How this connects to the rest of your course</summary>
+    <p><strong>Structure 1.3</strong> — line emission as evidence for discrete energy levels; convergence and ionisation energy.<br>
+    <strong>Structure 1.2 / 3.1</strong> — why O and N sit where they do, and why ionisation energy varies across a period.<br>
+    <strong>Reactivity 3.2</strong> — N<sub>2</sub> → N<sub>2</sub><sup>+</sup> + e⁻ is an oxidation, driven by particle impact rather than a chemical oxidant.<br>
+    <strong>Tools / Nature of Science</strong> — an unexplained spectral line drove new theory; spectroscopy lets us analyse a gas 300 km away that we can never sample.</p>
+  </details>
+</section>
+
+<!-- ================= STAGE 5 ================= -->
+<section class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+  <h2>Working the numbers</h2>
+  <p class="lede">Every quantity in the previous four stages connects through two equations. <strong>Get comfortable moving in any direction around the loop.</strong></p>
+
+  <h3>Constants and the conversion loop</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4 style="margin-top:0">Data booklet values</h4>
+      <table style="margin:0">
+        <tbody>
+          <tr><td>Planck constant, h</td><td class="num">6.63 × 10<sup>&minus;34</sup> J s</td></tr>
+          <tr><td>Speed of light, c</td><td class="num">3.00 × 10<sup>8</sup> m s<sup>&minus;1</sup></td></tr>
+          <tr><td>Avogadro constant, N<sub>A</sub></td><td class="num">6.02 × 10<sup>23</sup> mol<sup>&minus;1</sup></td></tr>
+          <tr><td>Rydberg constant, R<sub>H</sub></td><td class="num">1.10 × 10<sup>7</sup> m<sup>&minus;1</sup></td></tr>
+          <tr><td>1 eV</td><td class="num">1.60 × 10<sup>&minus;19</sup> J</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">The loop</h4>
+      <div class="eq" style="margin-top:8px">λ &nbsp;<b>→</b>&nbsp; f = c/λ &nbsp;<b>→</b>&nbsp; E = hf</div>
+      <div class="eq">E (per photon, J) &nbsp;<b>× N<sub>A</sub></b>&nbsp; → E (J mol<sup>&minus;1</sup>) &nbsp;<b>÷1000</b>&nbsp; → kJ mol<sup>&minus;1</sup></div>
+      <div class="eq">1/λ = R<sub>H</sub> ( 1/n<sub>1</sub><sup>2</sup> &minus; 1/n<sub>2</sub><sup>2</sup> ) &nbsp;&nbsp;<span style="color:var(--haze)">n<sub>2</sub> &gt; n<sub>1</sub></span></div>
+      <p class="note" style="margin-bottom:0"><strong>Units first.</strong> Convert nm → m before anything else. 557.7 nm = 557.7 × 10<sup>&minus;9</sup> m. This one slip costs more marks than any other in the topic.</p>
+    </div>
+  </div>
+
+  <h3>Live converter</h3>
+  <p>Enter any one value. The rest update, and the wavelength appears on the rail at the top of the page if it falls in the visible range.</p>
+  <div class="card">
+    <div class="grid3">
+      <div><label for="inNm">λ / nm</label><input type="number" id="inNm" value="557.7" step="0.1"></div>
+      <div><label for="inF">f / Hz</label><input type="number" id="inF" step="1e12"></div>
+      <div><label for="inJ">E / J photon⁻¹</label><input type="number" id="inJ" step="1e-20"></div>
+      <div><label for="inEv">E / eV</label><input type="number" id="inEv" step="0.01"></div>
+      <div><label for="inKj">E / kJ mol⁻¹</label><input type="number" id="inKj" step="1"></div>
+      <div><label for="inWn">1/λ / m⁻¹</label><input type="number" id="inWn" step="1000"></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn" data-nm="557.7">Auroral green</button>
+      <button class="btn" data-nm="630.0">Auroral red</button>
+      <button class="btn" data-nm="427.8">N₂⁺ blue</button>
+      <button class="btn" data-nm="656.3">H<sub>α</sub> 656.3</button>
+      <button class="btn" data-nm="589.0">Na D line</button>
+    </div>
+    <div class="readout" id="convOut"></div>
+  </div>
+
+  <h3>Hydrogen transition calculator</h3>
+  <div class="card">
+    <div class="grid3">
+      <div><label for="n1">Lower level n₁</label><input type="number" id="n1" value="2" min="1" max="20"></div>
+      <div><label for="n2">Upper level n₂</label><input type="number" id="n2" value="3" min="2" max="200"></div>
+      <div><span class="lbl">Ionisation</span><button class="btn" id="n2inf" style="width:100%">Set n₂ = ∞</button></div>
+    </div>
+    <div class="readout" id="rydOut" style="min-height:130px"></div>
+  </div>
+
+  <h3>Worked examples</h3>
+
+  <details open>
+    <summary>1 · Energy of one green auroral photon, in J and kJ mol⁻¹</summary>
+    <p><em>The auroral green line has λ = 557.7 nm. Find the energy of one photon, and per mole.</em></p>
+    <div class="eq">λ = 557.7 × 10<sup>&minus;9</sup> m</div>
+    <div class="eq">f = c/λ = (3.00 × 10<sup>8</sup>) / (557.7 × 10<sup>&minus;9</sup>) = <b>5.38 × 10<sup>14</sup> Hz</b></div>
+    <div class="eq">E = hf = (6.63 × 10<sup>&minus;34</sup>)(5.38 × 10<sup>14</sup>) = <b>3.57 × 10<sup>&minus;19</sup> J</b></div>
+    <div class="eq">E<sub>m</sub> = (3.57 × 10<sup>&minus;19</sup>)(6.02 × 10<sup>23</sup>) = 2.15 × 10<sup>5</sup> J mol<sup>&minus;1</sup> = <b>215 kJ mol<sup>&minus;1</sup></b></div>
+    <p class="note">Comparable to a weak covalent bond — which is why visible photons drive photochemistry but do not shatter strong bonds.</p>
+  </details>
+
+  <details>
+    <summary>2 · Wavelength of the n = 3 → 2 line in hydrogen</summary>
+    <p><em>Use the Rydberg equation with R<sub>H</sub> = 1.10 × 10<sup>7</sup> m⁻¹.</em></p>
+    <div class="eq">1/λ = R<sub>H</sub> (1/2<sup>2</sup> &minus; 1/3<sup>2</sup>) = 1.10 × 10<sup>7</sup> (0.2500 &minus; 0.1111)</div>
+    <div class="eq">1/λ = 1.10 × 10<sup>7</sup> × 0.1389 = 1.528 × 10<sup>6</sup> m<sup>&minus;1</sup></div>
+    <div class="eq">λ = 1 / (1.528 × 10<sup>6</sup>) = 6.54 × 10<sup>&minus;7</sup> m = <b>654 nm</b> &nbsp;<span style="color:var(--haze)">(literature 656.3 nm)</span></div>
+    <p class="note">This is H<sub>α</sub>, the red line of the Balmer series — the reason a hydrogen discharge tube looks pink.</p>
+  </details>
+
+  <details>
+    <summary>3 · Confirming the red auroral line from oxygen's energy levels</summary>
+    <p><em>O(<sup>1</sup>D) lies 1.97 eV above the O(<sup>3</sup>P) ground state. Show that the emitted photon is red.</em></p>
+    <div class="eq">ΔE = 1.97 eV × (1.60 × 10<sup>&minus;19</sup> J eV<sup>&minus;1</sup>) = <b>3.15 × 10<sup>&minus;19</sup> J</b></div>
+    <div class="eq">λ = hc/ΔE = (6.63 × 10<sup>&minus;34</sup>)(3.00 × 10<sup>8</sup>) / (3.15 × 10<sup>&minus;19</sup>)</div>
+    <div class="eq">λ = (1.99 × 10<sup>&minus;25</sup>) / (3.15 × 10<sup>&minus;19</sup>) = 6.31 × 10<sup>&minus;7</sup> m = <b>631 nm — red</b> ✓</div>
+  </details>
+
+  <details>
+    <summary>4 · Ionisation energy of hydrogen from the convergence limit</summary>
+    <p><em>The Lyman series converges at 91.2 nm. Calculate the first ionisation energy of hydrogen in kJ mol⁻¹.</em></p>
+    <div class="eq">f = c/λ = (3.00 × 10<sup>8</sup>)/(91.2 × 10<sup>&minus;9</sup>) = <b>3.29 × 10<sup>15</sup> Hz</b></div>
+    <div class="eq">E = hf = (6.63 × 10<sup>&minus;34</sup>)(3.29 × 10<sup>15</sup>) = <b>2.18 × 10<sup>&minus;18</sup> J</b> per atom</div>
+    <div class="eq">IE = (2.18 × 10<sup>&minus;18</sup>)(6.02 × 10<sup>23</sup>) = 1.31 × 10<sup>6</sup> J mol<sup>&minus;1</sup> = <b>1.31 × 10<sup>3</sup> kJ mol<sup>&minus;1</sup></b></div>
+    <p class="note key">Accepted value 1312 kJ mol⁻¹. Use the <strong>Lyman</strong> limit — it is the only series starting from the ground state, and ionisation energy is defined from the ground state.</p>
+  </details>
+
+  <details>
+    <summary>5 · Ranking the auroral photons by energy</summary>
+    <p><em>Place 427.8 nm, 557.7 nm and 630.0 nm in order of increasing photon energy, without a calculator.</em></p>
+    <p>E = hc/λ, so energy is inversely proportional to wavelength. Longest λ has least energy:</p>
+    <div class="eq"><span class="r">630.0 nm</span> (1.97 eV) &nbsp;&lt;&nbsp; <span class="g">557.7 nm</span> (2.22 eV) &nbsp;&lt;&nbsp; <span class="v">427.8 nm</span> (2.90 eV)</div>
+    <p class="note">This ordering explains the altitude pattern too: N<sub>2</sub><sup>+</sup> emission requires the largest energy input, so it needs the most energetic electrons — the ones that penetrate deepest.</p>
+  </details>
+
+  <h3>Practice</h3>
+  <p style="color:var(--haze)">Attempt each before opening the answer.</p>
+  <div id="practice"></div>
+
+  <h3>Marking-point checklist</h3>
+  <ul>
+    <li>Convert nm to m <em>before</em> substituting. State the unit at every step.</li>
+    <li>ΔE is a <strong>difference</strong> between two levels, never a single level's energy.</li>
+    <li>"Converge at high frequency / short wavelength", not just "converge".</li>
+    <li>Ionisation energy comes from the <strong>Lyman</strong> convergence limit for hydrogen.</li>
+    <li>Multiply by N<sub>A</sub> the moment the question says "per mole".</li>
+    <li>Emission = electron <strong>falls</strong>; absorption = electron is <strong>promoted</strong>. Do not mix the verbs.</li>
+    <li>Quote answers to three significant figures unless told otherwise.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="wrap">
+  Reading Light · absorption, emission and the aurora · built for IB DP Chemistry Structure 1.3 · lifetimes and altitudes are accepted approximate values
+</footer>
+
+<script>
+"use strict";
+
+/* ---------- physics constants ---------- */
+const H = 6.626e-34, C = 2.998e8, NA = 6.022e23, EV = 1.602e-19, RH = 1.0974e7;
+
+/* ---------- wavelength → RGB (Bruton approximation) ---------- */
+function wlRGB(wl, gammaFade){
+  let r=0,g=0,b=0;
+  if(wl>=380&&wl<440){r=-(wl-440)/60;g=0;b=1}
+  else if(wl<490){r=0;g=(wl-440)/50;b=1}
+  else if(wl<510){r=0;g=1;b=-(wl-510)/20}
+  else if(wl<580){r=(wl-510)/70;g=1;b=0}
+  else if(wl<645){r=1;g=-(wl-645)/65;b=0}
+  else if(wl<=780){r=1;g=0;b=0}
+  let f=1;
+  if(wl>=380&&wl<420) f=0.3+0.7*(wl-380)/40;
+  else if(wl>700&&wl<=780) f=0.3+0.7*(780-wl)/80;
+  else if(wl<380||wl>780) f=0;
+  if(gammaFade===false) f=1;
+  const cv=v=>Math.round(255*Math.pow(Math.max(v,0)*f,0.8));
+  return `rgb(${cv(r)},${cv(g)},${cv(b)})`;
+}
+const VMIN=380, VMAX=700;
+const pos = wl => ((wl-VMIN)/(VMAX-VMIN))*100;
+
+/* ---------- build the spectral rail gradient ---------- */
+(function(){
+  const stops=[];
+  for(let wl=VMIN; wl<=VMAX; wl+=4) stops.push(`${wlRGB(wl)} ${pos(wl).toFixed(2)}%`);
+  document.getElementById('railGrad').style.background=`linear-gradient(90deg,${stops.join(',')})`;
+})();
+
+const rail=document.getElementById('rail'), railCap=document.getElementById('railCaption');
+function setRail(marks, caption){
+  rail.querySelectorAll('.mark').forEach(m=>m.remove());
+  marks.forEach(m=>{
+    if(m.wl<VMIN||m.wl>VMAX) return;
+    const d=document.createElement('div');
+    d.className='mark';
+    d.style.left=pos(m.wl)+'%';
+    d.style.background=m.color||'#fff';
+    d.style.color=m.color||'#fff';
+    d.style.boxShadow=`0 0 10px ${m.color||'#fff'}`;
+    d.setAttribute('data-label', m.label||'');
+    rail.appendChild(d);
+  });
+  if(caption) railCap.textContent=caption;
+}
+
+/* ---------- tabs ---------- */
+const RAILSETS={
+  p1:{marks:[],cap:'Every line in this resource lands at its true wavelength here'},
+  p2:{marks:[
+      {wl:656.3,color:'#ff4d4d',label:'656.3'},
+      {wl:486.1,color:'#00d5ff',label:'486.1'},
+      {wl:434.0,color:'#7e6bff',label:'434.0'},
+      {wl:410.2,color:'#a06bff',label:'410.2'}],
+      cap:'Hydrogen — the four visible Balmer lines'},
+  p3:{marks:[],cap:'Excitation and quenching — no lines yet, only the competition'},
+  p4:{marks:[
+      {wl:427.8,color:'#7B6CFF',label:'427.8 N₂⁺'},
+      {wl:557.7,color:'#66FF9E',label:'557.7 O'},
+      {wl:630.0,color:'#FF5E6C',label:'630.0 O'}],
+      cap:'The aurora — three lines, three species, three altitudes'},
+  p5:{marks:[{wl:557.7,color:'#66FF9E',label:'557.7'}],cap:'Live: your converter output'}
+};
+const tabs=[...document.querySelectorAll('.tab')];
+function selectTab(t){
+  tabs.forEach(x=>{
+    const on = x===t;
+    x.setAttribute('aria-selected', on);
+    document.getElementById(x.getAttribute('aria-controls')).hidden=!on;
+  });
+  const id=t.getAttribute('aria-controls');
+  setRail(RAILSETS[id].marks, RAILSETS[id].cap);
+  if(id==='p5') updateConv('nm');
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>selectTab(t));
+  t.addEventListener('keydown',e=>{
+    let j=null;
+    if(e.key==='ArrowRight') j=(i+1)%tabs.length;
+    if(e.key==='ArrowLeft')  j=(i-1+tabs.length)%tabs.length;
+    if(j!==null){e.preventDefault();tabs[j].focus();selectTab(tabs[j]);}
+  });
+});
+
+/* ================= STAGE 1 : EM spectrum figure ================= */
+(function(){
+  const regions=[
+    ['Radio','>1 m','#2f3d78'],['Micro','1 mm–1 m','#3a5390'],['Infrared','700 nm–1 mm','#8a4a3a'],
+    ['Visible','380–700 nm','VIS'],['UV','10–380 nm','#6b4fb8'],['X-ray','0.01–10 nm','#4a7fb8'],['Gamma','<0.01 nm','#8f4fa8']
+  ];
+  const W=980,H2=132,x0=20,bw=(W-40)/regions.length;
+  let s=`<svg viewBox="0 0 ${W} ${H2}" role="img" aria-label="The electromagnetic spectrum, with the visible band highlighted"><defs><linearGradient id="visg" x1="0" x2="1">`;
+  for(let i=0;i<=20;i++){const wl=VMIN+(VMAX-VMIN)*i/20;s+=`<stop offset="${i*5}%" stop-color="${wlRGB(wl)}"/>`}
+  s+=`</linearGradient></defs>`;
+  regions.forEach((r,i)=>{
+    const x=x0+i*bw, fill = r[2]==='VIS' ? 'url(#visg)' : r[2];
+    s+=`<rect x="${x}" y="34" width="${bw-2}" height="40" fill="${fill}" stroke="${r[2]==='VIS'?'#66FF9E':'none'}" stroke-width="${r[2]==='VIS'?1.5:0}"/>`;
+    s+=`<text x="${x+bw/2}" y="90" fill="${r[2]==='VIS'?'#66FF9E':'#E8EEF7'}" font-family="Archivo,sans-serif" font-size="13" font-weight="600" text-anchor="middle">${r[0]}</text>`;
+    s+=`<text x="${x+bw/2}" y="106" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10" text-anchor="middle">${r[1]}</text>`;
+  });
+  s+=`<text x="${x0}" y="22" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="11">◀ LONG λ · LOW ENERGY</text>`;
+  s+=`<text x="${W-x0}" y="22" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="11" text-anchor="end">SHORT λ · HIGH ENERGY ▶</text>`;
+  s+=`<text x="${W/2}" y="126" fill="#66FF9E" font-family="Azeret Mono,monospace" font-size="10.5" text-anchor="middle">Visible light is a narrow slice — but it is the slice atomic emission mostly lands in</text>`;
+  s+=`</svg>`;
+  document.getElementById('emSpectrum').innerHTML=s;
+})();
+
+/* ================= STAGE 1 : hydrogen energy ladder ================= */
+const En = n => -13.606/(n*n);
+let selLow=null, selHigh=null;
+function drawLadder(){
+  const W=520,H2=420,L=90,R=470,top=48,bot=372;
+  const y = E => top + ( (0 - E) / 13.606 ) * (bot-top);
+  let s=`<svg viewBox="0 0 ${W} ${H2}" role="img" aria-label="Hydrogen energy level diagram">`;
+  s+=`<text x="${L}" y="26" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10.5" letter-spacing="1.5">HYDROGEN ENERGY LEVELS</text>`;
+  s+=`<line x1="${L}" y1="${y(0)}" x2="${R}" y2="${y(0)}" stroke="#FFC46B" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+  s+=`<text x="${R+4}" y="${y(0)+4}" fill="#FFC46B" font-family="Azeret Mono,monospace" font-size="11">n=∞</text>`;
+  s+=`<text x="${L}" y="${y(0)-8}" fill="#FFC46B" font-family="Azeret Mono,monospace" font-size="10">0 eV — electron free (ionised)</text>`;
+  for(let n=1;n<=7;n++){
+    const yy=y(En(n));
+    const on = (selLow===n||selHigh===n);
+    s+=`<line class="lvl" data-n="${n}" x1="${L}" y1="${yy}" x2="${R}" y2="${yy}" stroke="${on?'#66FF9E':'#8A98BE'}" stroke-width="${on?3:1.6}" style="cursor:pointer"/>`;
+    if(n<=6||true) s+=`<text x="${R+4}" y="${yy+4}" fill="${on?'#66FF9E':'#8A98BE'}" font-family="Azeret Mono,monospace" font-size="11">n=${n}</text>`;
+    if(n<=4) s+=`<text x="${L-8}" y="${yy+4}" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10" text-anchor="end">${En(n).toFixed(2)}</text>`;
+    s+=`<rect class="hit" data-n="${n}" x="${L}" y="${yy-9}" width="${R-L}" height="18" fill="transparent" style="cursor:pointer"/>`;
+  }
+  if(selLow&&selHigh){
+    const hi = selHigh===99?0:En(selHigh), lo=En(selLow);
+    const x=(L+R)/2, y1=y(lo), y2=y(hi);
+    const dE=hi-lo, lam = 1e9*H*C/(dE*EV);
+    const col = (lam>=380&&lam<=700)? wlRGB(lam,false) : '#FFC46B';
+    s+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${col}" stroke-width="2.4"/>`;
+    s+=`<polygon points="${x-5},${y2+11} ${x+5},${y2+11} ${x},${y2}" fill="${col}"/>`;
+    s+=`<polygon points="${x-5},${y1-11} ${x+5},${y1-11} ${x},${y1}" fill="${col}"/>`;
+    s+=`<text x="${x+12}" y="${(y1+y2)/2}" fill="${col}" font-family="Azeret Mono,monospace" font-size="12">ΔE = ${dE.toFixed(2)} eV</text>`;
+  }
+  s+=`<text x="${L}" y="${H2-14}" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10">Note how the gaps shrink as n rises — this is why spectral lines converge</text>`;
+  s+=`</svg>`;
+  const box=document.getElementById('ladder');
+  box.innerHTML=s;
+  box.querySelectorAll('.hit,.lvl').forEach(el=>{
+    el.addEventListener('click',()=>pick(+el.dataset.n));
+  });
+}
+function pick(n){
+  if(selLow===null || (selLow!==null&&selHigh!==null)){selLow=n;selHigh=null;}
+  else if(n===selLow){selHigh=null;}
+  else if(n>selLow){selHigh=n;}
+  else {selHigh=selLow;selLow=n;}
+  reportLadder();drawLadder();
+}
+function reportLadder(){
+  const out=document.getElementById('ladderOut');
+  if(selLow&&!selHigh){out.innerHTML=`Lower level fixed at <b>n = ${selLow}</b> (E = ${En(selLow).toFixed(3)} eV). Now choose an upper level.`;return;}
+  if(!selLow){out.textContent='Select a lower level, then an upper level.';return;}
+  const hiE = selHigh===99?0:En(selHigh);
+  const dE=hiE-En(selLow), dJ=dE*EV, lam=1e9*H*C/dJ, f=C/(lam*1e-9);
+  const series={1:'Lyman (UV)',2:'Balmer (visible)',3:'Paschen (IR)',4:'Brackett (IR)'}[selLow]||'higher series (far IR)';
+  const vis=(lam>=380&&lam<=700);
+  out.innerHTML=`<b>n = ${selHigh===99?'∞':selHigh} → ${selLow}</b> · ${series}<br>
+  ΔE = <b>${dE.toFixed(3)} eV</b> = <b>${dJ.toExponential(2)} J</b><br>
+  f = <b>${f.toExponential(3)} Hz</b> &nbsp; λ = <b>${lam.toFixed(1)} nm</b><br>
+  per mole = <b>${(dJ*NA/1000).toFixed(0)} kJ mol⁻¹</b><br>
+  <span style="color:${vis?wlRGB(lam,false):'#8A98BE'}">${vis?'■ visible to the eye':'□ outside the visible range'}</span>`;
+  if(vis) setRail([{wl:lam,color:wlRGB(lam,false),label:lam.toFixed(1)}],`n = ${selHigh===99?'∞':selHigh} → ${selLow} lands here`);
+  else setRail([],`n = ${selHigh===99?'∞':selHigh} → ${selLow} is outside the visible range (${lam.toFixed(0)} nm)`);
+}
+document.querySelectorAll('[data-preset]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const [a,bb]=b.dataset.preset.split(',').map(Number);
+    selLow=a;selHigh=bb;reportLadder();drawLadder();
+  });
+});
+drawLadder();
+
+/* ================= STAGE 2 : hydrogen strip ================= */
+const BALMER=[
+  {wl:656.3,n:3,name:'H α'},{wl:486.1,n:4,name:'H β'},
+  {wl:434.0,n:5,name:'H γ'},{wl:410.2,n:6,name:'H δ'},
+  {wl:397.0,n:7,name:'H ε'},{wl:389.0,n:8,name:'H ζ'}
+];
+let hMode='em';
+function drawStrip(){
+  const s=document.getElementById('hStrip');
+  s.innerHTML='';
+  if(hMode==='em'){
+    s.style.background='#05070F';
+  }else{
+    const stops=[];
+    for(let wl=VMIN; wl<=VMAX; wl+=4) stops.push(`${wlRGB(wl)} ${pos(wl).toFixed(2)}%`);
+    s.style.background=`linear-gradient(90deg,${stops.join(',')})`;
+  }
+  BALMER.forEach(L=>{
+    const d=document.createElement('div');
+    d.className='line';
+    d.style.left=pos(L.wl)+'%';
+    const col=wlRGB(L.wl,false);
+    d.style.background = hMode==='em' ? col : '#05070F';
+    d.style.color = col;
+    if(hMode==='em') d.style.boxShadow=`0 0 8px ${col}`;
+    d.tabIndex=0;
+    const show=()=>{
+      const dJ=H*C/(L.wl*1e-9);
+      document.getElementById('hOut').innerHTML=
+        `<b>${L.name} · ${L.wl} nm</b><br>
+         Transition: ${hMode==='em'?`n = ${L.n} → 2 (electron falls, photon emitted)`:`n = 2 → ${L.n} (photon absorbed, electron promoted)`}<br>
+         ΔE = <b>${dJ.toExponential(2)} J</b> = <b>${(dJ/EV).toFixed(2)} eV</b> = <b>${(dJ*NA/1000).toFixed(0)} kJ mol⁻¹</b><br>
+         f = <b>${(C/(L.wl*1e-9)).toExponential(3)} Hz</b>`;
+      setRail([{wl:L.wl,color:col,label:L.wl+''}],`${L.name} — n = ${L.n} ↔ 2`);
+    };
+    d.addEventListener('mouseenter',show);
+    d.addEventListener('focus',show);
+    d.addEventListener('click',show);
+    s.appendChild(d);
+  });
+}
+document.getElementById('modeEm').addEventListener('click',()=>{
+  hMode='em';
+  document.getElementById('modeEm').setAttribute('aria-pressed','true');
+  document.getElementById('modeAb').setAttribute('aria-pressed','false');
+  document.getElementById('hOut').innerHTML='<b>Emission.</b> Excited hydrogen atoms drop back down. Bright lines on black — light is only present at those wavelengths.';
+  drawStrip();
+});
+document.getElementById('modeAb').addEventListener('click',()=>{
+  hMode='ab';
+  document.getElementById('modeAb').setAttribute('aria-pressed','true');
+  document.getElementById('modeEm').setAttribute('aria-pressed','false');
+  document.getElementById('hOut').innerHTML='<b>Absorption.</b> White light passes through cool hydrogen. The <em>same</em> wavelengths are removed — dark lines on a continuous background.';
+  drawStrip();
+});
+drawStrip();
+
+/* ================= STAGE 2 : series figure ================= */
+(function(){
+  const W=900,H2=330,L=110,R=760,top=42,bot=268;
+  const y=E=>top+((0-E)/13.606)*(bot-top);
+  let s=`<svg viewBox="0 0 ${W} ${H2}" role="img" aria-label="Lyman, Balmer and Paschen series on the hydrogen energy level diagram">`;
+  s+=`<line x1="${L}" y1="${y(0)}" x2="${R}" y2="${y(0)}" stroke="#FFC46B" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+  s+=`<text x="${R+6}" y="${y(0)+4}" fill="#FFC46B" font-family="Azeret Mono,monospace" font-size="11">n=∞</text>`;
+  for(let n=1;n<=6;n++){
+    const yy=y(En(n));
+    s+=`<line x1="${L}" y1="${yy}" x2="${R}" y2="${yy}" stroke="#8A98BE" stroke-width="1.4"/>`;
+    s+=`<text x="${R+6}" y="${yy+4}" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="11">n=${n}</text>`;
+  }
+  const sets=[
+    {to:1,x:170,col:'#7B6CFF',label:'LYMAN · UV'},
+    {to:2,x:400,col:'#66FF9E',label:'BALMER · VISIBLE'},
+    {to:3,x:610,col:'#FF9E5E',label:'PASCHEN · IR'}
+  ];
+  sets.forEach(S=>{
+    for(let n=S.to+1;n<=Math.min(S.to+4,7);n++){
+      const x=S.x+(n-S.to-1)*24;
+      const y1=y(En(n)), y2=y(En(S.to));
+      s+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${S.col}" stroke-width="1.8" opacity="${1-(n-S.to-1)*0.16}"/>`;
+      s+=`<polygon points="${x-4},${y2-9} ${x+4},${y2-9} ${x},${y2}" fill="${S.col}" opacity="${1-(n-S.to-1)*0.16}"/>`;
+    }
+    s+=`<text x="${S.x}" y="${bot+34}" fill="${S.col}" font-family="Azeret Mono,monospace" font-size="10.5" letter-spacing="1.2">${S.label}</text>`;
+    s+=`<text x="${S.x}" y="${bot+50}" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10">falls to n = ${S.to}</text>`;
+  });
+  s+=`<text x="${L-6}" y="${top-14}" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10.5" letter-spacing="1.4">EVERY SERIES IS NAMED BY WHERE THE ELECTRON LANDS</text>`;
+  s+=`</svg>`;
+  document.getElementById('seriesFig').innerHTML=s;
+})();
+
+/* ================= STAGE 3 : quenching race ================= */
+const NDATA=[[80,4.0e14],[90,7.0e13],[100,1.2e13],[110,3.0e12],[120,1.0e12],[150,5.0e10],[200,7.0e9],[250,2.0e9],[300,7.0e8],[400,1.5e8]];
+function density(z){
+  for(let i=0;i<NDATA.length-1;i++){
+    const [z1,n1]=NDATA[i],[z2,n2]=NDATA[i+1];
+    if(z>=z1&&z<=z2){
+      const t=(z-z1)/(z2-z1);
+      return Math.pow(10, Math.log10(n1)+t*(Math.log10(n2)-Math.log10(n1)));
+    }
+  }
+  return z<80?NDATA[0][1]:NDATA[NDATA.length-1][1];
+}
+function fate(z, tauRad, keff){
+  const n=density(z), tq=1/(keff*n), p=tq/(tq+tauRad);
+  return {n,tq,p};
+}
+function bar(p,col){
+  const w=Math.round(p*100);
+  return `<div style="height:7px;background:rgba(138,152,190,.18);border-radius:4px;margin-top:8px;overflow:hidden"><div style="height:100%;width:${w}%;background:${col};border-radius:4px;transition:width .25s"></div></div>`;
+}
+function runQuench(){
+  const z=+document.getElementById('altSlide').value;
+  document.getElementById('altVal').textContent=z+' km';
+  const S=fate(z,0.7,5e-13), D=fate(z,110,1e-12);
+  const verdict=(p)=> p>0.4?['EMITS','#66FF9E'] : p>0.12?['WEAK','#FFC46B'] : ['QUENCHED','#FF5E6C'];
+  const vS=verdict(S.p), vD=verdict(D.p);
+  document.getElementById('qOutS').innerHTML=
+    `<b class="g">O(¹S) → green 557.7 nm</b><br>
+     τ<sub>rad</sub> = 0.7 s &nbsp; τ<sub>coll</sub> ≈ <b>${S.tq.toExponential(1)} s</b><br>
+     particle density ≈ ${S.n.toExponential(1)} cm⁻³<br>
+     <span style="color:${vS[1]};font-weight:600">${vS[0]}</span> — ${Math.round(S.p*100)}% of excited atoms emit
+     ${bar(S.p,vS[1])}`;
+  document.getElementById('qOutD').innerHTML=
+    `<b class="r">O(¹D) → red 630.0 nm</b><br>
+     τ<sub>rad</sub> = 110 s &nbsp; τ<sub>coll</sub> ≈ <b>${D.tq.toExponential(1)} s</b><br>
+     particle density ≈ ${D.n.toExponential(1)} cm⁻³<br>
+     <span style="color:${vD[1]};font-weight:600">${vD[0]}</span> — ${Math.round(D.p*100)}% of excited atoms emit
+     ${bar(D.p,vD[1])}`;
+  const m=[];
+  if(S.p>0.12) m.push({wl:557.7,color:'#66FF9E',label:'557.7'});
+  if(D.p>0.12) m.push({wl:630.0,color:'#FF5E6C',label:'630.0'});
+  setRail(m, m.length? `At ${z} km you would see: `+(m.length===2?'green + red':(S.p>0.12?'green only':'red only')) : `At ${z} km both forbidden lines are quenched — no visible aurora`);
+}
+document.getElementById('altSlide').addEventListener('input',runQuench);
+runQuench();
+
+/* ================= STAGE 4 : altitude column ================= */
+const LAYERS=[
+  {lo:250,hi:400,nm:'630.0 / 636.4 nm',col:'#FF5E6C',name:'High red',sp:'O atoms',
+   why:'The thinnest air of all. O(¹D) has a 110 s lifetime and only up here do collisions become rare enough for it to survive that long and emit. Atomic oxygen dominates because solar UV has split O₂ and the gas is too thin for the atoms to recombine.',
+   eq:'O(¹D) → O(³P) + hν'},
+  {lo:150,hi:250,nm:'557.7 nm (+ weakening red)',col:'#9EFFB8',name:'Upper green',sp:'O atoms',
+   why:'Green is still strong. Red begins to appear towards the top of this layer as quenching of O(¹D) eases off above about 200 km.',
+   eq:'O(¹S) → O(¹D) + hν'},
+  {lo:100,hi:150,nm:'557.7 nm',col:'#66FF9E',name:'Green core',sp:'O atoms',
+   why:'The brightest part of most displays. O(¹S) lives 0.7 s — short enough to beat the collisions here, long enough to be forbidden. 557.7 nm also sits near the eye’s peak sensitivity, so it looks brighter than it measures.',
+   eq:'e⁻(fast) + O → O(¹S) + e⁻ ;  O(¹S) → O(¹D) + hν'},
+  {lo:90,hi:100,nm:'427.8 / 391.4 nm',col:'#7B6CFF',name:'Blue-violet edge',sp:'N₂⁺ ions',
+   why:'Only the most energetic electrons reach this deep. They ionise N₂ and leave the ion excited; it emits within 10⁻⁸ s so quenching never gets a chance. N₂ is far more abundant than atomic O at this height.',
+   eq:'e⁻(fast) + N₂ → N₂⁺* + 2e⁻ ;  N₂⁺* → N₂⁺ + hν'},
+  {lo:80,hi:90,nm:'650–680 nm bands',col:'#FF8FB0',name:'Pink lower fringe',sp:'N₂ molecules',
+   why:'Reached only during intense storms. Neutral N₂ emits a red band system — bands, not lines, because molecules have vibrational and rotational levels inside each electronic level. Mixed with green above, it reads as pink.',
+   eq:'N₂* → N₂ + hν (band system)'}
+];
+(function(){
+  const list=document.getElementById('bandList');
+  LAYERS.forEach((L,i)=>{
+    const b=document.createElement('button');
+    b.className='band'; b.style.color=L.col;
+    b.innerHTML=`<span class="alt">${L.lo}–${L.hi}<br>km</span><span><span class="nm" style="color:${L.col}">${L.name}</span><br><span class="sp">${L.nm} · ${L.sp}</span></span>`;
+    b.addEventListener('click',()=>showLayer(i));
+    list.appendChild(b);
+  });
+  drawAlt(-1);
+  showLayer(2);
+})();
+function drawAlt(sel){
+  const W=340,H2=470,x=104,w=150,top=30,bot=430;
+  const yk=k=>bot-((k-70)/(400-70))*(bot-top);
+  let s=`<svg viewBox="0 0 ${W} ${H2}" role="img" aria-label="Altitude column showing auroral emission layers">`;
+  s+=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0B1026"/><stop offset="100%" stop-color="#1C2550"/></linearGradient></defs>`;
+  s+=`<rect x="${x}" y="${top}" width="${w}" height="${bot-top}" fill="url(#sky)" stroke="rgba(138,152,190,.3)"/>`;
+  LAYERS.forEach((L,i)=>{
+    const y1=yk(L.hi), y2=yk(L.lo);
+    s+=`<rect x="${x}" y="${y1}" width="${w}" height="${y2-y1}" fill="${L.col}" opacity="${sel===i?0.55:0.2}"/>`;
+    s+=`<line x1="${x}" y1="${y2}" x2="${x+w}" y2="${y2}" stroke="rgba(138,152,190,.25)" stroke-width="1"/>`;
+    if(sel===i) s+=`<rect x="${x}" y="${y1}" width="${w}" height="${y2-y1}" fill="none" stroke="${L.col}" stroke-width="2"/>`;
+  });
+  [400,300,200,150,100,90,80].forEach(k=>{
+    s+=`<text x="${x-8}" y="${yk(k)+4}" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10" text-anchor="end">${k} km</text>`;
+    s+=`<line x1="${x-4}" y1="${yk(k)}" x2="${x}" y2="${yk(k)}" stroke="#8A98BE"/>`;
+  });
+  s+=`<rect x="${x}" y="${yk(70)}" width="${w}" height="${bot-yk(70)}" fill="#2A3568"/>`;
+  s+=`<text x="${x+w/2}" y="${bot+0}" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="9.5" text-anchor="middle">denser atmosphere below</text>`;
+  s+=`<text x="${x+w+8}" y="${top+8}" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="9.5">thin</text>`;
+  s+=`<text x="${x+w+8}" y="${bot-8}" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="9.5">dense</text>`;
+  for(let i=0;i<4;i++){
+    const px=x+22+i*38;
+    s+=`<line x1="${px}" y1="8" x2="${px}" y2="${top-2}" stroke="#FFC46B" stroke-width="1.2"/>`;
+    s+=`<polygon points="${px-3},${top-2} ${px+3},${top-2} ${px},${top+5}" fill="#FFC46B"/>`;
+  }
+  s+=`<text x="${x+w+6}" y="14" fill="#FFC46B" font-family="Azeret Mono,monospace" font-size="9">e⁻ in</text>`;
+  s+=`</svg>`;
+  document.getElementById('altFig').innerHTML=s;
+}
+function showLayer(i){
+  const L=LAYERS[i];
+  drawAlt(i);
+  document.querySelectorAll('.band').forEach((b,j)=>b.classList.toggle('on',j===i));
+  document.getElementById('bandOut').innerHTML=
+    `<b style="color:${L.col}">${L.name} · ${L.lo}–${L.hi} km</b><br>
+     Emitter: <b>${L.sp}</b> &nbsp;·&nbsp; ${L.nm}<br><br>
+     <span style="color:${L.col}">${L.eq}</span><br><br>
+     <span style="color:#8A98BE">${L.why}</span>`;
+  const wl=parseFloat(L.nm);
+  setRail(isNaN(wl)?[]:[{wl:wl,color:L.col,label:wl.toFixed(1)}], `${L.name} — ${L.lo}–${L.hi} km`);
+}
+
+/* ================= STAGE 4 : oxygen term diagram ================= */
+(function(){
+  const W=880,H2=340,L=170,R=560,map=E=>300-(E/4.5)*250;
+  let s=`<svg viewBox="0 0 ${W} ${H2}" role="img" aria-label="Energy levels of atomic oxygen showing the green and red auroral transitions">`;
+  const lv=[
+    {E:4.19,lab:'¹S',note:'metastable · τ ≈ 0.7 s',col:'#E8EEF7'},
+    {E:1.97,lab:'¹D',note:'metastable · τ ≈ 110 s',col:'#E8EEF7'},
+    {E:0,   lab:'³P',note:'ground state',col:'#8A98BE'}
+  ];
+  lv.forEach(v=>{
+    const y=map(v.E);
+    s+=`<line x1="${L}" y1="${y}" x2="${R}" y2="${y}" stroke="${v.col}" stroke-width="2"/>`;
+    s+=`<text x="${L-10}" y="${y+5}" fill="${v.col}" font-family="Azeret Mono,monospace" font-size="13" text-anchor="end">${v.lab}</text>`;
+    s+=`<text x="${L-10}" y="${y+21}" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10" text-anchor="end">${v.E.toFixed(2)} eV</text>`;
+    s+=`<text x="${R+12}" y="${y+5}" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10.5">${v.note}</text>`;
+  });
+  const arrow=(x,e1,e2,col,t1,t2)=>{
+    const y1=map(e1),y2=map(e2);
+    let a=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2-6}" stroke="${col}" stroke-width="2.6"/>`;
+    a+=`<polygon points="${x-5},${y2-8} ${x+5},${y2-8} ${x},${y2}" fill="${col}"/>`;
+    a+=`<text x="${x+12}" y="${(y1+y2)/2-4}" fill="${col}" font-family="Archivo,sans-serif" font-size="14" font-weight="600">${t1}</text>`;
+    a+=`<text x="${x+12}" y="${(y1+y2)/2+12}" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10.5">${t2}</text>`;
+    return a;
+  };
+  s+=arrow(250,4.19,1.97,'#66FF9E','557.7 nm — green','ΔE = 2.22 eV · forbidden');
+  s+=arrow(430,1.97,0,'#FF5E6C','630.0 nm — red','ΔE = 1.97 eV · forbidden');
+  s+=`<line x1="${L-2}" y1="${map(4.19)-34}" x2="${L-2}" y2="${map(4.19)-4}" stroke="#FFC46B" stroke-width="2"/>`;
+  s+=`<polygon points="${L-7},${map(4.19)-8} ${L+3},${map(4.19)-8} ${L-2},${map(4.19)}" fill="#FFC46B"/>`;
+  s+=`<text x="${L+8}" y="${map(4.19)-24}" fill="#FFC46B" font-family="Azeret Mono,monospace" font-size="10.5">excitation by fast electron impact</text>`;
+  s+=`<text x="640" y="${map(3.2)}" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10.5">Both downward routes break the</text>`;
+  s+=`<text x="640" y="${map(3.2)+15}" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10.5">selection rules, so both are slow.</text>`;
+  s+=`<text x="640" y="${map(3.2)+34}" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10.5">Slow emission + frequent collisions</text>`;
+  s+=`<text x="640" y="${map(3.2)+49}" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10.5">= no light. That is why altitude</text>`;
+  s+=`<text x="640" y="${map(3.2)+64}" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10.5">sorts the colours.</text>`;
+  s+=`<text x="${L-10}" y="26" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10.5" letter-spacing="1.4" text-anchor="end">ATOMIC OXYGEN</text>`;
+  s+=`</svg>`;
+  document.getElementById('oFig').innerHTML=s;
+})();
+
+/* ================= STAGE 5 : converter ================= */
+const F={nm:'inNm',f:'inF',J:'inJ',eV:'inEv',kJ:'inKj',wn:'inWn'};
+const g=k=>document.getElementById(F[k]);
+function sig(x,n){ return Number(x).toPrecision(n); }
+function updateConv(src){
+  let nm;
+  const v=k=>parseFloat(g(k).value);
+  if(src==='nm') nm=v('nm');
+  else if(src==='f')  nm=1e9*C/v('f');
+  else if(src==='J')  nm=1e9*H*C/v('J');
+  else if(src==='eV') nm=1e9*H*C/(v('eV')*EV);
+  else if(src==='kJ') nm=1e9*H*C/((v('kJ')*1000)/NA);
+  else if(src==='wn') nm=1e9/v('wn');
+  if(!isFinite(nm)||nm<=0){document.getElementById('convOut').textContent='Enter a positive value.';return;}
+  const m=nm*1e-9, f=C/m, J=H*f, eV=J/EV, kJ=J*NA/1000, wn=1/m;
+  if(src!=='nm') g('nm').value=sig(nm,5);
+  if(src!=='f')  g('f').value=f.toExponential(4);
+  if(src!=='J')  g('J').value=J.toExponential(4);
+  if(src!=='eV') g('eV').value=sig(eV,4);
+  if(src!=='kJ') g('kJ').value=sig(kJ,4);
+  if(src!=='wn') g('wn').value=wn.toExponential(4);
+  let region='visible', col=wlRGB(nm,false);
+  if(nm<10){region='X-ray / gamma';col='#8f4fa8'}
+  else if(nm<380){region='ultraviolet';col='#7B6CFF'}
+  else if(nm>700&&nm<1e6){region='infrared';col='#FF9E5E'}
+  else if(nm>=1e6){region='microwave / radio';col='#3a5390'}
+  document.getElementById('convOut').innerHTML=
+    `<b style="color:${col}">${sig(nm,5)} nm — ${region}</b><br>
+     E = ${J.toExponential(3)} J photon⁻¹ = ${sig(eV,4)} eV = <b>${sig(kJ,4)} kJ mol⁻¹</b><br>
+     f = ${f.toExponential(3)} Hz`;
+  const inVis = nm>=VMIN&&nm<=VMAX;
+  setRail(inVis?[{wl:nm,color:col,label:sig(nm,4)}]:[], inVis?`Your value: ${sig(nm,5)} nm`:`${sig(nm,4)} nm is ${region} — off this rail`);
+}
+Object.keys(F).forEach(k=>g(k).addEventListener('input',()=>updateConv(k)));
+document.querySelectorAll('[data-nm]').forEach(b=>b.addEventListener('click',()=>{
+  g('nm').value=b.dataset.nm; updateConv('nm');
+}));
+updateConv('nm');
+
+/* ================= STAGE 5 : Rydberg ================= */
+function ryd(){
+  let a=parseInt(document.getElementById('n1').value,10);
+  let b=parseInt(document.getElementById('n2').value,10);
+  const out=document.getElementById('rydOut');
+  if(!(a>=1)||!(b>a)){out.textContent='Need n₂ greater than n₁, and n₁ ≥ 1.';return;}
+  const inv = RH*(1/(a*a) - (b>=999?0:1/(b*b)));
+  const m=1/inv, nm=m*1e9, f=C/m, J=H*f;
+  const series={1:'Lyman (UV)',2:'Balmer (visible)',3:'Paschen (IR)',4:'Brackett (IR)',5:'Pfund (IR)'}[a]||`n₁ = ${a} series`;
+  const ion = b>=999 && a===1;
+  out.innerHTML=
+    `<b>n = ${b>=999?'∞':b} → ${a}</b> · ${series}<br>
+     1/λ = R<sub>H</sub>(1/${a}² − ${b>=999?'0':'1/'+b+'²'}) = <b>${inv.toExponential(4)} m⁻¹</b><br>
+     λ = <b>${nm<1000?nm.toFixed(1)+' nm':(nm/1000).toFixed(2)+' µm'}</b> &nbsp; f = <b>${f.toExponential(3)} Hz</b><br>
+     ΔE = <b>${J.toExponential(3)} J</b> = <b>${(J/EV).toFixed(3)} eV</b> = <b>${(J*NA/1000).toFixed(0)} kJ mol⁻¹</b>
+     ${ion?'<br><span style="color:#FFC46B">This is the convergence limit of the Lyman series — the ionisation energy of hydrogen.</span>':''}`;
+  const vis = nm>=VMIN&&nm<=VMAX;
+  setRail(vis?[{wl:nm,color:wlRGB(nm,false),label:nm.toFixed(1)}]:[], vis?`n = ${b>=999?'∞':b} → ${a}`:`n = ${b>=999?'∞':b} → ${a} lies outside the visible range`);
+}
+document.getElementById('n1').addEventListener('input',ryd);
+document.getElementById('n2').addEventListener('input',ryd);
+document.getElementById('n2inf').addEventListener('click',()=>{document.getElementById('n2').value=999;ryd();});
+ryd();
+
+/* ================= STAGE 5 : practice ================= */
+const QS=[
+ {q:'The auroral blue-violet line from N₂⁺ has λ = 427.8 nm. Calculate the energy of one photon, in J.',
+  a:'λ = 427.8 × 10⁻⁹ m<br>f = c/λ = 3.00×10⁸ / 427.8×10⁻⁹ = 7.01 × 10¹⁴ Hz<br>E = hf = 6.63×10⁻³⁴ × 7.01×10¹⁴ = <b>4.65 × 10⁻¹⁹ J</b>'},
+ {q:'Explain why the emission spectrum of hydrogen consists of discrete lines rather than a continuous band. [3]',
+  a:'① Electrons occupy fixed, discrete energy levels.<br>② Only certain energy differences (ΔE) between levels are therefore possible.<br>③ Each ΔE gives one photon of one frequency (E = hf), so only certain wavelengths appear.'},
+ {q:'State and explain what happens to the spacing of lines in the Balmer series as frequency increases. [2]',
+  a:'The lines get closer together and converge. This is because the energy levels themselves converge as n increases, so successive transitions differ by less and less energy.'},
+ {q:'The red auroral line is emitted only above about 200 km, while green is emitted from about 100 km. Explain, in terms of excited-state lifetime and collisions. [3]',
+  a:'① O(¹D), which emits at 630 nm, has a very long radiative lifetime (~110 s) because the transition is forbidden.<br>② Below ~200 km the atmosphere is dense enough that a collision occurs before it can emit, so the energy is lost by quenching and no photon is released.<br>③ O(¹S) has a much shorter lifetime (~0.7 s), so it can emit at the higher densities found at 100–150 km.'},
+ {q:'The convergence limit of the Lyman series occurs at 3.29 × 10¹⁵ Hz. Calculate the first ionisation energy of hydrogen in kJ mol⁻¹.',
+  a:'E = hf = 6.63×10⁻³⁴ × 3.29×10¹⁵ = 2.18 × 10⁻¹⁸ J per atom<br>× N_A: 2.18×10⁻¹⁸ × 6.02×10²³ = 1.31 × 10⁶ J mol⁻¹<br>= <b>1.31 × 10³ kJ mol⁻¹</b>'},
+ {q:'The aurora produces sharp lines from atomic oxygen but broad bands from nitrogen. Suggest why. [2]',
+  a:'Atomic oxygen has only electronic energy levels, so each transition gives one sharp wavelength. Nitrogen exists as molecules, which also have vibrational and rotational levels within each electronic level; many closely spaced transitions are possible, so the emission appears as a band.'},
+ {q:'A student claims the aurora is sunlight reflected off ice crystals. Give two pieces of spectroscopic evidence against this. [2]',
+  a:'① Reflected sunlight would give a continuous spectrum with absorption lines; the aurora gives a line/band emission spectrum on a dark background.<br>② The specific wavelengths observed (557.7, 630.0, 427.8 nm) match known transitions of O and N₂⁺, i.e. the light is generated by the atmosphere itself, not reflected.'}
+];
+(function(){
+  const box=document.getElementById('practice');
+  QS.forEach((Q,i)=>{
+    const d=document.createElement('details');
+    d.innerHTML=`<summary>Q${i+1} · ${Q.q}</summary><p style="font-family:var(--mono);font-size:13.5px;line-height:1.85">${Q.a}</p>`;
+    box.appendChild(d);
+  });
+})();
+
+
+/* ==================================================================
+   PROCESS ANIMATIONS — shared helpers
+   ================================================================== */
+const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const eio=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+const lerp=(a,b,p)=>a+(b-a)*p;
+function wavePath(len,amp,cyc){let d='M0,0';const N=36;for(let i=1;i<=N;i++){d+=' L'+(len*i/N).toFixed(1)+','+(amp*Math.sin(cyc*2*Math.PI*i/N)).toFixed(1);}return d;}
+function visible(el){const pn=el.closest('.panel');return pn && !pn.hidden;}
+function loop(fn){let last=performance.now();function step(now){const dt=Math.min((now-last)/1000,0.05);last=now;fn(dt);requestAnimationFrame(step);}requestAnimationFrame(step);}
+
+/* ==================================================================
+   A · ELECTRON EXCITATION
+   ================================================================== */
+(function(){
+  const host=document.getElementById('excFig'); if(!host) return;
+  const out=document.getElementById('excOut');
+  const cx=200,cy=205,R=[48,96,144];
+  const LX=420,RX=690,ytop=72,ybot=352;
+  const yE=n=>ytop+((13.606/(n*n))/13.606)*0 + ytop; // placeholder
+  const yLevel=n=>{const E=-13.606/(n*n);return ytop+((0-E)/13.606)*(ybot-ytop);};
+  let mode='photon', t=0, playing=!REDUCE;
+
+  let g='<svg viewBox="0 0 780 400" role="img" aria-label="Animation of an electron being excited and returning to the ground state">';
+  g+='<text x="30" y="34" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10" letter-spacing="2">THE ATOM</text>';
+  g+='<text x="'+LX+'" y="34" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10" letter-spacing="2">THE SAME EVENT, AS ENERGY LEVELS</text>';
+  for(let i=2;i>=0;i--) g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R[i]+'" fill="none" stroke="rgba(138,152,190,.28)" stroke-width="1" stroke-dasharray="3 5"/>';
+  for(let i=0;i<3;i++) g+='<text x="'+(cx+R[i]-2)+'" y="'+(cy-6)+'" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10">n'+(i+1)+'</text>';
+  g+='<circle cx="'+cx+'" cy="'+cy+'" r="15" fill="#FFC46B"/><text x="'+cx+'" y="'+(cy+5)+'" fill="#0B1026" font-family="Azeret Mono,monospace" font-size="12" font-weight="500" text-anchor="middle">+</text>';
+  for(let n=1;n<=4;n++){const y=yLevel(n);
+    g+='<line x1="'+LX+'" y1="'+y+'" x2="'+RX+'" y2="'+y+'" stroke="#8A98BE" stroke-width="1.4"/>';
+    g+='<text x="'+(RX+8)+'" y="'+(y+4)+'" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10">n='+n+'</text>';}
+  g+='<line x1="'+LX+'" y1="'+ytop+'" x2="'+RX+'" y2="'+ytop+'" stroke="#FFC46B" stroke-width="1.2" stroke-dasharray="4 4"/><text x="'+(RX+8)+'" y="'+(ytop+4)+'" fill="#FFC46B" font-family="Azeret Mono,monospace" font-size="10">n=&#8734;</text>';
+  g+='<g id="exArrow" opacity="0"></g>';
+  g+='<circle id="exEl" cx="'+(cx+R[0])+'" cy="'+cy+'" r="7" fill="#66FF9E"/>';
+  g+='<circle id="exDot" cx="'+((LX+RX)/2)+'" cy="'+yLevel(1)+'" r="7" fill="#66FF9E"/>';
+  g+='<circle id="exFlash" cx="'+cx+'" cy="'+cy+'" r="0" fill="none" stroke="#FFF" stroke-width="2" opacity="0"/>';
+  g+='<g id="exIn" opacity="0"><path id="exInW" d="'+wavePath(50,6,2.5)+'" fill="none" stroke="#7B6CFF" stroke-width="2.4"/><circle id="exInD" cx="0" cy="0" r="0" fill="#FFC46B"/></g>';
+  g+='<g id="exP1" opacity="0"><path d="'+wavePath(46,6,2.5)+'" fill="none" stroke="#FF5E6C" stroke-width="2.4"/></g>';
+  g+='<g id="exP2" opacity="0"><path d="'+wavePath(40,5,3.5)+'" fill="none" stroke="#7B6CFF" stroke-width="2.4"/></g>';
+  g+='<g id="exQ" opacity="0"><circle r="11" fill="#3A4788" stroke="#8A98BE"/><text y="4" fill="#E8EEF7" font-family="Azeret Mono,monospace" font-size="9" text-anchor="middle">N2</text></g>';
+  g+='<rect x="30" y="368" width="240" height="6" rx="3" fill="rgba(138,152,190,.2)"/><rect id="exLife" x="30" y="368" width="0" height="6" rx="3" fill="#66FF9E"/>';
+  g+='<text id="exLifeT" x="278" y="374" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="9.5">excited-state lifetime</text>';
+  g+='<text id="exCap" x="30" y="60" fill="#E8EEF7" font-family="Archivo,sans-serif" font-size="13.5" font-weight="600"></text>';
+  g+='</svg>';
+  host.innerHTML=g;
+
+  const E=id=>host.querySelector('#'+id);
+  const el=E('exEl'),dot=E('exDot'),flash=E('exFlash'),gIn=E('exIn'),inW=E('exInW'),inD=E('exInD'),
+        p1=E('exP1'),p2=E('exP2'),q=E('exQ'),life=E('exLife'),cap=E('exCap'),arrow=E('exArrow');
+  const DUR={photon:9.0,impact:9.0,quench:7.6};
+
+  function setCap(txt,detail){cap.textContent=txt;out.innerHTML=detail;}
+
+  function frame(){
+    const T=DUR[mode];
+    let n=1, r=R[0], theta=t*2.2, lifeP=0;
+    gIn.setAttribute('opacity',0);p1.setAttribute('opacity',0);p2.setAttribute('opacity',0);
+    q.setAttribute('opacity',0);flash.setAttribute('opacity',0);arrow.setAttribute('opacity',0);
+
+    const isQ = mode==='quench';
+    // incoming particle
+    if(t<2.4){
+      const p=seg(t,0,1.9);
+      const x=lerp(-70,cx-R[2]-14,eio(p));
+      gIn.setAttribute('opacity', t<1.95?1:clamp((2.4-t)/0.45,0,1));
+      gIn.setAttribute('transform','translate('+x+','+cy+')');
+      if(mode==='photon'){inW.setAttribute('opacity',1);inD.setAttribute('r',0);}
+      else {inW.setAttribute('opacity',0);inD.setAttribute('r',7);inD.setAttribute('cx',40);}
+      setCapOnce(mode==='photon'
+        ? ['A photon carrying exactly &#916;E approaches','<b>Step 1 &middot; the right photon arrives.</b> Only a photon whose energy matches a gap can be absorbed. Too little and nothing happens; too much and it is not absorbed either &mdash; the atom gives no change.']
+        : ['A fast electron approaches','<b>Step 1 &middot; a fast particle arrives.</b> Kinetic energy, not a photon. It needs <em>at least</em> &#916;E and simply keeps whatever is left over, so no exact match is required. This is how discharge tubes and the aurora work.']);
+    }
+    // promotion
+    if(t>=1.9&&t<2.5){
+      const p=eio(seg(t,1.9,2.5));
+      r=lerp(R[0],R[2],p); n=lerp(1,3,p);
+      flash.setAttribute('opacity',1-p);flash.setAttribute('r',lerp(16,52,p));
+      if(t>2.1) setCapOnce(['Absorbed &mdash; electron promoted n = 1 &#8594; 3','<b>Step 2 &middot; excitation.</b> The energy is taken up and the electron moves to n = 3. The atom is now in an excited state, written O* or H*. Nothing has been emitted yet.']);
+    }
+    // excited hold
+    const holdEnd = isQ?3.6:4.6;
+    if(t>=2.5&&t<holdEnd){ r=R[2]; n=3; lifeP=seg(t,2.5,holdEnd);
+      setCapOnce(['Excited state &mdash; unstable, waiting','<b>Step 3 &middot; the wait.</b> An excited state has a finite lifetime. Nothing is emitted during this time, and if something else takes the energy away first, no photon is ever produced.']);
+    }
+    if(!isQ){
+      // 3 -> 2, red photon
+      if(t>=4.6&&t<5.2){const p=eio(seg(t,4.6,5.2));r=lerp(R[2],R[1],p);n=lerp(3,2,p);lifeP=1;
+        setCapOnce(['Falls n = 3 &#8594; 2, emits 656 nm','<b>Step 4 &middot; emission.</b> The electron drops and the energy difference leaves as one photon. &#916;E = 1.89 eV, so &#955; = 656 nm &mdash; the red H&#945; line of the Balmer series.']);}
+      if(t>=5.2){r=R[1];n=2;lifeP=1;
+        const p=seg(t,5.2,6.4);
+        p1.setAttribute('opacity',1-seg(t,6.0,6.5));
+        p1.setAttribute('transform','translate('+lerp(cx+R[1],cx+330,p)+','+lerp(cy-30,cy-140,p)+') rotate(-20)');}
+      // 2 -> 1, UV photon
+      if(t>=6.5&&t<7.1){const p=eio(seg(t,6.5,7.1));r=lerp(R[1],R[0],p);n=lerp(2,1,p);
+        setCapOnce(['Falls n = 2 &#8594; 1, emits 121.6 nm &mdash; ultraviolet','<b>Step 5 &middot; the cascade.</b> The electron is still not at the ground state, so it drops again. &#916;E = 10.2 eV gives &#955; = 121.6 nm, in the ultraviolet &mdash; real light, but invisible to the eye. <b>One excitation has produced two photons of two different wavelengths.</b>']);}
+      if(t>=7.1){r=R[0];n=1;
+        const p=seg(t,7.1,8.4);
+        p2.setAttribute('opacity',1-seg(t,8.0,8.6));
+        p2.setAttribute('transform','translate('+lerp(cx+R[0],cx+300,p)+','+lerp(cy+30,cy+130,p)+') rotate(20)');
+        if(t>7.6) setCapOnce(['Back to the ground state &mdash; two photons emitted','<b>Result.</b> Two lines from one event: 656 nm in the visible and 121.6 nm in the UV. This is why a single excited gas produces a whole spectrum of lines rather than just one.']);}
+    } else {
+      // quench branch
+      if(t>=2.9&&t<4.3){const p=eio(seg(t,2.9,4.3));
+        q.setAttribute('opacity',1);
+        q.setAttribute('transform','translate('+lerp(760,cx+R[2]+16,p)+','+lerp(370,cy+40,p)+')');
+        if(t>3.2) setCapOnce(['A nitrogen molecule is closing in','<b>Step 4 &middot; the competition.</b> While the atom waits, another particle arrives. If the collision happens before the electron falls, the collision wins.']);}
+      if(t>=4.3&&t<4.9){const p=eio(seg(t,4.3,4.9));
+        r=lerp(R[2],R[0],p);n=lerp(3,1,p);lifeP=1;
+        flash.setAttribute('opacity',(1-p)*0.8);flash.setAttribute('r',lerp(50,20,p));
+        q.setAttribute('opacity',1);q.setAttribute('transform','translate('+(cx+R[2]+16)+','+(cy+40)+')');
+        setCapOnce(['Collision &mdash; energy transferred, NO photon','<b>Step 5 &middot; quenched.</b> The energy leaves as kinetic and vibrational energy of the N<sub>2</sub> molecule instead of as light. The electron still returns to the ground state, but nothing is emitted and nothing is seen.']);}
+      if(t>=4.9){r=R[0];n=1;lifeP=1;
+        const p=seg(t,4.9,6.6);
+        q.setAttribute('opacity',1-seg(t,6.2,7.0));
+        q.setAttribute('transform','translate('+lerp(cx+R[2]+16,780,p)+','+lerp(cy+40,cy+120,p)+')');
+        if(t>5.4) setCapOnce(['No light emitted &mdash; the energy became motion','<b>Result.</b> Whether you see a line depends on a race: radiative lifetime against time between collisions. Long-lived states lose that race unless the gas is extremely thin &mdash; which is exactly the condition met high in the atmosphere.']);}
+    }
+
+    // draw
+    el.setAttribute('cx',cx+r*Math.cos(theta));
+    el.setAttribute('cy',cy+r*Math.sin(theta));
+    dot.setAttribute('cy',yLevel(n));
+    const col = n>1.5 ? '#FFC46B' : '#66FF9E';
+    el.setAttribute('fill',col); dot.setAttribute('fill',col);
+    life.setAttribute('width',240*lifeP);
+    life.setAttribute('fill', lifeP>0.85?'#FF5E6C':(lifeP>0.5?'#FFC46B':'#66FF9E'));
+    if(t>T){t=0;lastCap='';}
+  }
+  let lastCap='';
+  function setCapOnce(arr){ if(lastCap===arr[0])return; lastCap=arr[0]; setCap(arr[0],arr[1]); }
+
+  host.querySelectorAll('[data-exc]').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-exc]').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true'); mode=b.dataset.exc; t=0; lastCap=''; frame();
+  }));
+  document.querySelectorAll('[data-exc]').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-exc]').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true'); mode=b.dataset.exc; t=0; lastCap=''; frame();
+  }));
+  const pb=document.getElementById('exPlay');
+  pb.textContent=playing?'Pause':'Play';
+  pb.addEventListener('click',()=>{playing=!playing;pb.textContent=playing?'Pause':'Play';});
+  frame();
+  loop(dt=>{ if(!playing||!visible(host))return; t+=dt; frame(); });
+})();
+
+/* ==================================================================
+   B · SPECTRUM FORMATION
+   ================================================================== */
+(function(){
+  const host=document.getElementById('formFig'); if(!host) return;
+  const out=document.getElementById('formOut');
+  const SRC=110, CELL=[250,330], PRISM=440, SCR=830, AXY=210;
+  const yScr=wl=>85+(700-wl)/(700-380)*245;
+  let mode='em', t=0, playing=!REDUCE;
+  const BAL=[656.3,486.1,434.0,410.2];
+  const CONT=[]; for(let wl=386;wl<=698;wl+=13) CONT.push(wl);
+  const near=wl=>BAL.some(b=>Math.abs(b-wl)<7);
+
+  let g='<svg viewBox="0 0 960 420" role="img" aria-label="Animation showing how a line spectrum is formed on a screen">';
+  g+='<defs><linearGradient id="fmRain" x1="0" y1="0" x2="0" y2="1">';
+  for(let i=0;i<=24;i++){const wl=700-(700-380)*i/24;g+='<stop offset="'+(i*100/24).toFixed(1)+'%" stop-color="'+wlRGB(wl)+'"/>';}
+  g+='</linearGradient></defs>';
+  g+='<line x1="'+SRC+'" y1="'+AXY+'" x2="'+PRISM+'" y2="'+AXY+'" stroke="rgba(138,152,190,.25)" stroke-width="1" stroke-dasharray="3 5"/>';
+  g+='<rect id="fmSrc" x="40" y="185" width="72" height="50" rx="5" fill="#2A3568" stroke="#8A98BE"/>';
+  g+='<text id="fmSrcT" x="76" y="255" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="9.5" text-anchor="middle">SOURCE</text>';
+  g+='<rect x="176" y="180" width="8" height="60" fill="#0B1026" stroke="#8A98BE"/><rect x="176" y="204" width="8" height="12" fill="#0B1026"/>';
+  g+='<text x="180" y="256" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="9.5" text-anchor="middle">SLIT</text>';
+  g+='<g id="fmCell" opacity="0"><rect x="'+CELL[0]+'" y="176" width="'+(CELL[1]-CELL[0])+'" height="68" rx="4" fill="rgba(102,255,158,.09)" stroke="#66FF9E" stroke-dasharray="4 3"/><text x="'+((CELL[0]+CELL[1])/2)+'" y="262" fill="#66FF9E" font-family="Azeret Mono,monospace" font-size="9.5" text-anchor="middle">COOL H GAS</text></g>';
+  g+='<polygon points="'+PRISM+',150 '+(PRISM+70)+',270 '+(PRISM-70)+',270" fill="rgba(232,238,247,.10)" stroke="#8A98BE" stroke-width="1.4"/>';
+  g+='<text x="'+PRISM+'" y="288" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="9.5" text-anchor="middle">PRISM</text>';
+  g+='<rect x="'+SCR+'" y="80" width="46" height="255" rx="3" fill="#05070F" stroke="#8A98BE"/>';
+  g+='<rect id="fmRainbow" x="'+(SCR+1)+'" y="81" width="44" height="253" fill="url(#fmRain)" opacity="0"/>';
+  g+='<g id="fmLines"></g>';
+  g+='<text x="'+(SCR+23)+'" y="352" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="9.5" text-anchor="middle">SCREEN</text>';
+  g+='<text x="'+(SCR+58)+'" y="92" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="9">700 nm</text>';
+  g+='<text x="'+(SCR+58)+'" y="333" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="9">380 nm</text>';
+  g+='<g id="fmDots"></g>';
+  g+='<text id="fmCap" x="40" y="380" fill="#E8EEF7" font-family="Archivo,sans-serif" font-size="13.5" font-weight="600"></text>';
+  g+='<text id="fmCap2" x="40" y="400" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10"></text>';
+  g+='</svg>';
+  host.innerHTML=g;
+
+  const dots=host.querySelector('#fmDots'), lines=host.querySelector('#fmLines'),
+        rain=host.querySelector('#fmRainbow'), cell=host.querySelector('#fmCell'),
+        cap=host.querySelector('#fmCap'), cap2=host.querySelector('#fmCap2'),
+        srcT=host.querySelector('#fmSrcT'), srcR=host.querySelector('#fmSrc');
+  let pool=[];
+  function build(){
+    dots.innerHTML=''; lines.innerHTML=''; pool=[];
+    const set = mode==='em'?BAL:CONT;
+    set.forEach((wl,i)=>{
+      const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('r',3.6); c.setAttribute('opacity',0); dots.appendChild(c);
+      pool.push({wl,c,off:i*(mode==='em'?0.22:0.055)});
+    });
+    BAL.forEach(wl=>{
+      const r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+      r.setAttribute('x',SCR+1); r.setAttribute('y',yScr(wl)-2.5);
+      r.setAttribute('width',44); r.setAttribute('height',5);
+      r.setAttribute('opacity',0); lines.appendChild(r);
+    });
+    rain.setAttribute('opacity',0);
+    cell.setAttribute('opacity', mode==='em'?0:1);
+    srcT.textContent = mode==='em'?'H DISCHARGE TUBE':'WHITE LIGHT LAMP';
+    srcR.setAttribute('fill', mode==='em'?'#3A1F4A':'#4A4634');
+    srcR.setAttribute('stroke', mode==='em'?'#FF6BD6':'#FFC46B');
+  }
+  function frame(){
+    const T=9;
+    pool.forEach(d=>{
+      const lt=t-d.off;
+      const col=wlRGB(d.wl,false);
+      if(lt<0){d.c.setAttribute('opacity',0);return;}
+      if(lt<2.0){ // source -> prism
+        const p=seg(lt,0,2.0), x=lerp(SRC,PRISM-8,p);
+        d.c.setAttribute('cx',x); d.c.setAttribute('cy',AXY);
+        d.c.setAttribute('fill', mode==='em'?col:'#FFFFFF');
+        // absorption: matching wavelengths removed in the cell
+        if(mode==='ab' && near(d.wl) && x>CELL[0]+14){ d.c.setAttribute('opacity',clamp((CELL[0]+40-x)/26,0,1)); }
+        else d.c.setAttribute('opacity',1);
+      } else if(lt<3.8){ // prism -> screen
+        if(mode==='ab'&&near(d.wl)){d.c.setAttribute('opacity',0);return;}
+        const p=eio(seg(lt,2.0,3.8));
+        d.c.setAttribute('cx',lerp(PRISM-8,SCR,p));
+        d.c.setAttribute('cy',lerp(AXY,yScr(d.wl),p));
+        d.c.setAttribute('fill',col); d.c.setAttribute('opacity',1);
+      } else d.c.setAttribute('opacity',0);
+    });
+    const arrive=seg(t,3.6,4.6);
+    [...lines.children].forEach((r,i)=>{
+      const wl=BAL[i];
+      if(mode==='em'){ r.setAttribute('fill',wlRGB(wl,false)); r.setAttribute('opacity',arrive); }
+      else { r.setAttribute('fill','#05070F'); r.setAttribute('opacity',arrive); }
+    });
+    rain.setAttribute('opacity', mode==='ab'?arrive:0);
+    if(t<2.0){cap.textContent = mode==='em'?'Excited hydrogen atoms emit only certain wavelengths':'White light contains every wavelength';
+      cap2.textContent = mode==='em'?'The tube is the source. Nothing else is emitted.':'All wavelengths set off together towards the gas cell.';}
+    else if(t<3.6){cap.textContent = mode==='em'?'The prism separates them by wavelength':'Four wavelengths were absorbed by the cool gas';
+      cap2.textContent = mode==='em'?'Shorter wavelengths are deviated more, so each lands at its own height.':'Those photons matched gaps in hydrogen and promoted electrons. They never reach the prism.';}
+    else {cap.textContent = mode==='em'?'Bright lines on a dark screen — an emission spectrum':'Dark lines in a continuous band — an absorption spectrum';
+      cap2.textContent='Same four wavelengths either way: 656.3, 486.1, 434.0, 410.2 nm.';}
+    if(t>T)t=0;
+  }
+  function setMode(m){
+    mode=m;
+    document.getElementById('fmEm').setAttribute('aria-pressed',m==='em');
+    document.getElementById('fmAb').setAttribute('aria-pressed',m==='ab');
+    out.innerHTML = m==='em'
+      ? '<b>Emission arrangement.</b> The gas itself is the source and is excited electrically. Only the wavelengths matching its energy gaps ever leave, so the screen is dark except at those positions. No continuous background exists to begin with.'
+      : '<b>Absorption arrangement.</b> A continuous source shines through cool gas. Photons matching a gap are absorbed and promote electrons; every other wavelength passes straight through. The screen shows the full spectrum with those wavelengths missing.';
+    t=0; build(); frame();
+  }
+  document.getElementById('fmEm').addEventListener('click',()=>setMode('em'));
+  document.getElementById('fmAb').addEventListener('click',()=>setMode('ab'));
+  const pb=document.getElementById('fmPlay');
+  pb.textContent=playing?'Pause':'Play';
+  pb.addEventListener('click',()=>{playing=!playing;pb.textContent=playing?'Pause':'Play';});
+  document.getElementById('fmReplay').addEventListener('click',()=>{t=0;frame();});
+  setMode('em');
+  loop(dt=>{ if(!playing||!visible(host))return; t+=dt; frame(); });
+})();
+
+/* ==================================================================
+   C · AURORA FORMATION
+   ================================================================== */
+(function(){
+  const host=document.getElementById('auroraFig'); if(!host) return;
+  const out=document.getElementById('auroraOut');
+  const EX=330, EY=210, ER=62;
+  const CX0=640, CX1=810;
+  const yk=k=>360-((k-70)/(400-70))*300;
+  let t=0, playing=!REDUCE;
+  const EMS=[{k:260,c:'#FF5E6C',nm:'630.0 nm',sp:'O(1D)'},{k:125,c:'#66FF9E',nm:'557.7 nm',sp:'O(1S)'},{k:95,c:'#7B6CFF',nm:'427.8 nm',sp:'N2+'}];
+
+  let g='<svg viewBox="0 0 960 420" role="img" aria-label="Animation of the aurora forming, from solar wind to atmospheric emission">';
+  g+='<defs><radialGradient id="sun"><stop offset="0%" stop-color="#FFF3C4"/><stop offset="60%" stop-color="#FFC46B"/><stop offset="100%" stop-color="rgba(255,196,107,0)"/></radialGradient>';
+  g+='<radialGradient id="earth"><stop offset="0%" stop-color="#22306B"/><stop offset="100%" stop-color="#0D1330"/></radialGradient>';
+  for(let i=0;i<3;i++) g+='<linearGradient id="cur'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+EMS[i].c+'" stop-opacity="0"/><stop offset="45%" stop-color="'+EMS[i].c+'" stop-opacity=".75"/><stop offset="100%" stop-color="'+EMS[i].c+'" stop-opacity="0"/></linearGradient>';
+  g+='</defs>';
+  g+='<circle cx="-40" cy="200" r="150" fill="url(#sun)"/><text x="34" y="196" fill="#FFC46B" font-family="Azeret Mono,monospace" font-size="10" letter-spacing="1.5">SUN</text><text x="20" y="212" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="9">solar wind</text>';
+  // field lines: dayside (left) compressed, nightside (right) stretched
+  [[100,150],[132,240],[158,330]].forEach(d=>{
+    g+='<path d="M'+EX+','+(EY-ER)+' C'+(EX-d[0])+','+(EY-ER-46)+' '+(EX-d[0])+','+(EY+ER+46)+' '+EX+','+(EY+ER)+'" fill="none" stroke="rgba(123,108,255,.3)" stroke-width="1.1"/>';
+    g+='<path d="M'+EX+','+(EY-ER)+' C'+(EX+d[1])+','+(EY-ER-52)+' '+(EX+d[1])+','+(EY+ER+52)+' '+EX+','+(EY+ER)+'" fill="none" stroke="rgba(123,108,255,.3)" stroke-width="1.1"/>';
+  });
+  g+='<circle cx="'+EX+'" cy="'+EY+'" r="'+ER+'" fill="url(#earth)" stroke="rgba(138,152,190,.5)"/>';
+  g+='<ellipse id="auOval" cx="'+EX+'" cy="'+(EY-ER+7)+'" rx="26" ry="8" fill="none" stroke="#66FF9E" stroke-width="3" opacity="0"/>';
+  g+='<text x="'+EX+'" y="'+(EY+ER+20)+'" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="9.5" text-anchor="middle">EARTH</text>';
+  g+='<text x="'+(EX+180)+'" y="'+(EY+96)+'" fill="rgba(123,108,255,.85)" font-family="Azeret Mono,monospace" font-size="9">magnetotail</text>';
+  g+='<text x="'+(EX-176)+'" y="'+(EY-96)+'" fill="rgba(123,108,255,.85)" font-family="Azeret Mono,monospace" font-size="9">field compressed</text>';
+  g+='<g id="auWind"></g>';
+  // zoom bracket
+  g+='<path id="auZoom" d="M'+(EX+14)+','+(EY-ER+2)+' L'+CX0+',60 M'+(EX+14)+','+(EY-ER+12)+' L'+CX0+',360" stroke="rgba(102,255,158,.35)" stroke-width="1" stroke-dasharray="4 5" fill="none" opacity="0"/>';
+  // atmosphere column
+  g+='<rect x="'+CX0+'" y="60" width="'+(CX1-CX0)+'" height="300" fill="rgba(11,16,38,.75)" stroke="rgba(138,152,190,.35)"/>';
+  for(let i=0;i<3;i++){const e=EMS[i];const h=i===0?86:(i===1?70:40);
+    g+='<rect id="auC'+i+'" x="'+CX0+'" y="'+(yk(e.k)-h/2)+'" width="'+(CX1-CX0)+'" height="'+h+'" fill="url(#cur'+i+')" opacity="0"/>';}
+  [400,300,200,150,100,80].forEach(k=>{
+    g+='<line x1="'+(CX0-5)+'" y1="'+yk(k)+'" x2="'+CX0+'" y2="'+yk(k)+'" stroke="#8A98BE"/>';
+    g+='<text x="'+(CX0-9)+'" y="'+(yk(k)+4)+'" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="9" text-anchor="end">'+k+'</text>';});
+  g+='<text x="'+(CX0-9)+'" y="'+50+'" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="9" text-anchor="end">km</text>';
+  g+='<text x="'+CX0+'" y="'+44+'" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10" letter-spacing="1.5">POLAR ATMOSPHERE</text>';
+  for(let i=0;i<3;i++){const e=EMS[i];
+    g+='<circle id="auF'+i+'" cx="'+((CX0+CX1)/2)+'" cy="'+yk(e.k)+'" r="0" fill="none" stroke="'+e.c+'" stroke-width="2" opacity="0"/>';
+    g+='<text id="auL'+i+'" x="'+(CX1+9)+'" y="'+(yk(e.k)+4)+'" fill="'+e.c+'" font-family="Azeret Mono,monospace" font-size="10" opacity="0">'+e.nm+' &middot; '+e.sp+'</text>';}
+  g+='<circle id="auE" cx="'+((CX0+CX1)/2)+'" cy="55" r="4.5" fill="#FFC46B" opacity="0"/>';
+  g+='<text id="auCap" x="30" y="392" fill="#E8EEF7" font-family="Archivo,sans-serif" font-size="13.5" font-weight="600"></text>';
+  g+='<text id="auCap2" x="30" y="410" fill="#8A98BE" font-family="Azeret Mono,monospace" font-size="10"></text>';
+  g+='</svg>';
+  host.innerHTML=g;
+
+  const wind=host.querySelector('#auWind');
+  const GUIDES=[];
+  [[80,-70],[120,-45],[160,-20],[262,22],[300,48],[340,72]].forEach(a=>{
+    const pth=document.createElementNS('http://www.w3.org/2000/svg','path');
+    pth.setAttribute('d','M-30,'+a[0]+' C160,'+a[0]+' 250,'+(a[0]+a[1])+' 600,'+(a[0]+a[1]*2.1));
+    pth.setAttribute('fill','none'); pth.setAttribute('stroke','none'); wind.appendChild(pth); GUIDES.push(pth);
+  });
+  [[186,'M-30,186 C150,180 230,120 '+(EX-4)+','+(EY-ER+4)],[228,'M-30,228 C150,236 236,150 '+(EX+4)+','+(EY-ER+4)]].forEach(a=>{
+    const pth=document.createElementNS('http://www.w3.org/2000/svg','path');
+    pth.setAttribute('d',a[1]); pth.setAttribute('fill','none'); pth.setAttribute('stroke','none');
+    wind.appendChild(pth); GUIDES.push(pth);
+  });
+  const PARTS=[];
+  GUIDES.forEach((pth,i)=>{
+    const funnel = i>=6;
+    for(let j=0;j<3;j++){
+      const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('r',funnel?3.4:2.6);
+      c.setAttribute('fill',funnel?'#FFC46B':'rgba(232,238,247,.55)');
+      c.setAttribute('opacity',0); wind.appendChild(c);
+      PARTS.push({pth,c,off:j*0.9+i*0.16,funnel,len:pth.getTotalLength()});
+    }
+  });
+  const cap=host.querySelector('#auCap'), cap2=host.querySelector('#auCap2'),
+        oval=host.querySelector('#auOval'), zoom=host.querySelector('#auZoom'), eDot=host.querySelector('#auE');
+
+  function frame(){
+    const T=13;
+    PARTS.forEach(P=>{
+      const lt=(t-P.off);
+      if(lt<0||t>9.4){P.c.setAttribute('opacity',0);return;}
+      const cyc=(lt/3.2)%1;
+      const pt=P.pth.getPointAtLength(cyc*P.len);
+      P.c.setAttribute('cx',pt.x); P.c.setAttribute('cy',pt.y);
+      P.c.setAttribute('opacity', P.funnel? (t>2.2?clamp(1-Math.abs(cyc-0.55)*1.4,0,1):0) : clamp(Math.sin(cyc*Math.PI)*1.6,0,.9));
+    });
+    oval.setAttribute('opacity', clamp(seg(t,3.4,4.4)-seg(t,10.5,12.5),0,1)*(0.55+0.45*Math.sin(t*6)));
+    zoom.setAttribute('opacity', seg(t,4.3,5.1));
+    // descending electron
+    if(t>=5.0&&t<9.6){
+      const p=seg(t,5.0,9.2);
+      eDot.setAttribute('opacity',1);
+      eDot.setAttribute('cy',lerp(yk(400),yk(88),p));
+    } else eDot.setAttribute('opacity',0);
+    EMS.forEach((e,i)=>{
+      const tr=5.0+ (yk(e.k)-yk(400))/(yk(88)-yk(400))*4.2;
+      const f=host.querySelector('#auF'+i), L=host.querySelector('#auL'+i), C=host.querySelector('#auC'+i);
+      const pf=seg(t,tr,tr+0.8);
+      f.setAttribute('r',lerp(4,34,pf)); f.setAttribute('opacity',(1-pf)*(t>tr?1:0));
+      const on=clamp(seg(t,tr,tr+1.0)-seg(t,11.8,12.9),0,1);
+      L.setAttribute('opacity',on);
+      C.setAttribute('opacity',on*(0.72+0.28*Math.sin(t*2.2+i)));
+    });
+    let c1,c2;
+    if(t<2.2){c1='The Sun releases a stream of charged particles';c2='Solar wind — mostly protons and electrons, denser after a flare or coronal mass ejection.';}
+    else if(t<3.6){c1='Earth\u2019s magnetic field deflects most of it';c2='Charged particles cannot cross field lines easily. The field is compressed on the dayside and drawn out into a magnetotail.';}
+    else if(t<5.0){c1='Some electrons are accelerated down the field lines into the polar cap';c2='Field lines converge at the poles — which is why the display forms two ovals, not a global glow.';}
+    else if(t<6.6){c1='At 250\u2013400 km the electron excites atomic oxygen — red, 630.0 nm';c2='O(1D) survives its 110 s lifetime only here, where collisions are rare enough.';}
+    else if(t<8.2){c1='At 100\u2013150 km it excites more oxygen — green, 557.7 nm';c2='O(1S) lives 0.7 s, short enough to beat the collisions at this density. The brightest part of the display.';}
+    else if(t<9.8){c1='Below 100 km it ionises nitrogen — blue-violet, 427.8 nm';c2='Only the most energetic electrons reach this deep. N2+ emits in 10 nanoseconds, so it is never quenched.';}
+    else {c1='One curtain, three species, three altitudes';c2='The aurora is an emission spectrum you can stand under — the atmosphere is the discharge tube and the solar wind supplies the energy.';}
+    cap.textContent=c1; cap2.textContent=c2;
+    if(t>T)t=0;
+  }
+  out.innerHTML='<b>The aurora is not reflected sunlight.</b> Every photon is emitted by an atom or ion in the atmosphere itself, after a fast electron from space has excited it. The colour tells you which species was hit, and the altitude tells you whether the excited state survived long enough to emit.';
+  const pb=document.getElementById('auPlay');
+  pb.textContent=playing?'Pause':'Play';
+  pb.addEventListener('click',()=>{playing=!playing;pb.textContent=playing?'Pause':'Play';});
+  document.getElementById('auReplay').addEventListener('click',()=>{t=0;frame();});
+  frame();
+  loop(dt=>{ if(!playing||!visible(host))return; t+=dt; frame(); });
+})();
+
+</script>
+</body>
+</html>
